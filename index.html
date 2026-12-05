@@ -223,6 +223,7 @@
   }
 };</pre>
         <button type="button" class="copy-worker-btn" id="copyWorkerCodeBtn">複製 Worker 程式碼</button>
+        <div style="margin-top:8px;">如沒有 Cloudflare 帳戶，亦可改用 Google 帳戶免信用卡建立：前往 <code>script.google.com</code> 新增專案，貼上 <code>function doGet(e){return ContentService.createTextOutput(UrlFetchApp.fetch(e.parameter.url).getContentText()).setMimeType(ContentService.MimeType.TEXT);}</code> → 部署為網頁應用程式（誰可以存取：任何人）→ 將所得 <code>.../exec?url=</code> 網址貼到上方即可。</div>
       </details>
       <div class="settings-note">系統會自動列出每個車站的所有巴士路線。可加入多個車站；KMB/LWB 使用 KMB API；城巴 CTB 使用 DATA.GOV.HK 指定車站 ETA API。<br><strong>Apple / iCloud 日曆加入方法：</strong><br>在 Apple 日曆將指定日曆設為「公開日曆」，複製其 <code>webcal://</code> 或 <code>https://</code> 連結貼到上方即可（系統會自動轉換 <code>webcal://</code>）。如需更穩定快速讀取，可填入自訂 Cloudflare Worker 代理 URL（支援 <code>?url=</code> 或 <code>{url}</code> 範本）。可按下方「轉移 QR Code」直接產生二維碼，讓 Android 平板或另一部手機掃描並自動匯入車站及日曆設定。<br><strong>綠色小巴 GMB 詳細加入方法：</strong><br>1. 先把「巴士公司」選為 GMB，可使用上方快速選單或手動輸入三段格式：<strong>路線ID-方向序號-站序</strong>，例如：2001227-2-1。<br>2. 「顯示名稱」可輸入你想顯示的站名，例如：旺角站、小西灣、觀塘碼頭。<br>3. 「小巴路線編號（顯示用）」請輸入乘客平時見到的路線號，例如：1、16、16A、69A。<br>4. 按「儲存並更新」後，畫面會以你輸入的路線號顯示 ETA。<br>5. 若顯示不到 ETA，請先檢查三段 ID 是否正確，特別是方向序號和站序。<br><strong>如何查 GMB 三段 ID：</strong><br>A. 先試地區路線清單：<a href="https://data.etagmb.gov.hk/route/HKI" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI</a>、<a href="https://data.etagmb.gov.hk/route/KLN" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/KLN</a>、<a href="https://data.etagmb.gov.hk/route/NT" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/NT</a><br>B. 確認地區後，再查指定路線，例如：<a href="https://data.etagmb.gov.hk/route/HKI/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI/1</a><br>C. 由路線資料找出 route_id 後，再查方向及各站，例如：<a href="https://data.etagmb.gov.hk/route-stop/2001227/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/1</a> 或 <a href="https://data.etagmb.gov.hk/route-stop/2001227/2" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/2</a><br>D. 找到目標站的 stop_seq 後，把三個值合併成：路線ID-方向序號-站序。<br><strong>地區 region 常用值：</strong>HKI、KLN、NT。<br>唔知道 Stop ID？可到 <a href="https://hkbushub.netlify.app" target="_blank" rel="noopener noreferrer">hkbushub.netlify.app</a> 查詢巴士站 ID。</div>
       <div class="settings-actions">
@@ -1513,10 +1514,27 @@
       throw new Error("Invalid calendar data");
     }
 
-    async function fetchViaProxy(url, signal) {
-      const response = await fetch(url, { cache: "no-store", signal });
+    async function fetchViaProxy(url, signal, useNoStore = false) {
+      const opts = useNoStore ? { cache: "no-store", signal } : { signal };
+      const response = await fetch(url, opts);
       if (!response.ok) throw new Error("HTTP " + response.status);
       return extractIcsFromProxyResponse(await response.text());
+    }
+
+    async function raceIcsProxies(urls, timeoutMs, parentSignal) {
+      if (parentSignal?.aborted) throw new DOMException("Aborted", "AbortError");
+      const controller = new AbortController();
+      const onParentAbort = () => controller.abort();
+      parentSignal?.addEventListener("abort", onParentAbort, { once: true });
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const attempts = urls.map(pUrl => fetchViaProxy(pUrl, controller.signal, false));
+        return await Promise.any(attempts);
+      } finally {
+        clearTimeout(timeout);
+        parentSignal?.removeEventListener("abort", onParentAbort);
+        controller.abort();
+      }
     }
 
     async function fetchIcsForUrl(url, parentSignal) {
@@ -1527,7 +1545,7 @@
         parentSignal?.addEventListener("abort", onParentAbort, { once: true });
         const t = setTimeout(() => proxyCtrl.abort(), 8000);
         try {
-          return await fetchViaProxy(buildCustomProxyUrl(committedCalendarProxy, url), proxyCtrl.signal);
+          return await fetchViaProxy(buildCustomProxyUrl(committedCalendarProxy, url), proxyCtrl.signal, true);
         } catch (err) {
           if (parentSignal?.aborted) throw err;
         } finally {
@@ -1535,26 +1553,25 @@
           parentSignal?.removeEventListener("abort", onParentAbort);
         }
       }
-      const proxyUrls = [
+      const round1Urls = [
         url,
         "https://cors.eu.org/" + url,
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
-        "https://api.allorigins.win/get?url=" + encodeURIComponent(url),
-        "https://api.cors.lol/?url=" + encodeURIComponent(url)
+        "https://api.allorigins.win/get?url=" + encodeURIComponent(url)
       ];
-      const controller = new AbortController();
-      const onParentAbort = () => controller.abort();
-      parentSignal?.addEventListener("abort", onParentAbort, { once: true });
-      const timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const attempts = proxyUrls.map(pUrl => fetchViaProxy(pUrl, controller.signal));
-        return await Promise.any(attempts);
-      } catch {
+        return await raceIcsProxies(round1Urls, 10000, parentSignal);
+      } catch (err) {
+        if (parentSignal?.aborted) throw err;
+      }
+      const round2Urls = [
+        "https://api.allorigins.win/get?url=" + encodeURIComponent(url),
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(url)
+      ];
+      try {
+        return await raceIcsProxies(round2Urls, 12000, parentSignal);
+      } catch (err) {
+        if (parentSignal?.aborted) throw err;
         throw new Error("Failed to load iCloud Calendar (all proxies failed)");
-      } finally {
-        clearTimeout(timeout);
-        parentSignal?.removeEventListener("abort", onParentAbort);
-        controller.abort();
       }
     }
 
