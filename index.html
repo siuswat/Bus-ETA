@@ -52,16 +52,37 @@
     .weather-desc { margin-top:12px; font-size:13px; font-weight:800; line-height:1.45; } .weather-desc-en { margin-top:4px; color:var(--muted); font-size:12px; font-weight:700; line-height:1.45; }
     .weather-error { color:var(--muted); font-size:13px; font-weight:700; }
     .calendar-panel { margin-top:0; padding:14px; border-radius:22px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); backdrop-filter:blur(16px); }
-    .calendar-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; padding:0 2px; }
-    .calendar-title { font-size:16px; font-weight:900; color:var(--text); } .calendar-subtitle { font-size:11px; font-weight:800; color:var(--muted); }
+    .calendar-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:0 2px; }
+    .calendar-head-left { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .calendar-title { font-size:16px; font-weight:900; color:var(--text); }
+    .calendar-range-select { width:auto; min-height:28px; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:800; background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); cursor:pointer; }
+    .calendar-subtitle { font-size:11px; font-weight:800; color:var(--muted); text-align:right; }
+    .calendar-subtitle.is-warn { color:var(--red); }
     .gcal-frame-wrap { position:relative; width:100%; border-radius:16px; overflow:hidden; background:var(--card-solid); }
     .icloud-calendar-list { min-height:160px; max-height:360px; overflow-y:auto; }
     .icloud-calendar-status { padding:18px 10px; color:var(--muted); font-size:13px; font-weight:700; text-align:center; line-height:1.5; }
-    .icloud-event { display:grid; grid-template-columns:68px 1fr; gap:10px; padding:12px 10px; border-bottom:1px solid var(--line); }
+    .cal-day-group { border-bottom:1px solid var(--line); }
+    .cal-day-group:last-child { border-bottom:0; }
+    .cal-day-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:6px; padding:7px 10px; background:var(--card-solid); border-bottom:1px solid var(--line); font-size:12px; font-weight:900; color:var(--muted); }
+    .cal-day-badge { padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:900; }
+    .cal-day-badge.is-today { background:var(--accent); color:#fff; }
+    .icloud-event { display:grid; grid-template-columns:72px 1fr; gap:10px; padding:10px; border-bottom:1px solid var(--line); transition:background .12s ease; }
     .icloud-event:last-child { border-bottom:0; }
-    .icloud-event-time { color:var(--accent); font-size:12px; font-weight:900; line-height:1.35; white-space:pre-line; }
+    .icloud-event.is-expandable { cursor:pointer; }
+    .icloud-event.is-expandable:hover { background:var(--accent-soft); }
+    .icloud-event-time { color:var(--accent); font-size:12px; font-weight:900; line-height:1.35; }
+    .icloud-event-endtime { display:block; color:var(--muted); font-size:11px; font-weight:700; }
+    .icloud-event-title-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .cal-dot { width:8px; height:8px; border-radius:999px; flex:0 0 auto; }
     .icloud-event-title { color:var(--text); font-size:14px; font-weight:800; line-height:1.4; overflow-wrap:anywhere; }
-    .icloud-event-meta { margin-top:3px; color:var(--muted); font-size:11px; font-weight:700; }
+    .cal-status-pill { padding:1px 6px; border-radius:999px; font-size:10px; font-weight:900; line-height:1.5; }
+    .cal-status-pill.is-now { background:rgba(220,38,38,.14); color:var(--red); }
+    .cal-status-pill.is-soon { background:var(--accent-soft); color:var(--accent); }
+    .icloud-event-meta { margin-top:3px; color:var(--muted); font-size:11px; font-weight:700; overflow-wrap:anywhere; }
+    .icloud-event-extra { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); font-size:12px; color:var(--muted); line-height:1.5; display:flex; flex-direction:column; gap:6px; }
+    .icloud-event-notes { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); opacity:.88; }
+    .icloud-event-links { display:flex; flex-wrap:wrap; gap:6px; }
+    .icloud-event-link { display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:10px; background:var(--accent-soft); color:var(--accent); text-decoration:none; font-size:11px; font-weight:800; }
     .icloud-calendar-stale { opacity:.6; }
     .modal-backdrop { position:fixed; inset:0; z-index:50; display:none; align-items:flex-end; background:rgba(2,6,23,.48); padding:14px; }
     .modal-backdrop.active { display:flex; }
@@ -70,10 +91,14 @@
     .modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
     .modal-title { font-size:22px; font-weight:900; letter-spacing:-.02em; }
     .close-btn { width:42px; height:42px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--text); font-size:22px; cursor:pointer; }
-    .station-box { padding:12px; border-radius:20px; background:var(--accent-soft); border:1px solid var(--line); margin-bottom:10px; }
+    .settings-section-title { margin:14px 0 8px; font-size:14px; font-weight:900; color:var(--text); }
+    .station-box,.calendar-box { padding:12px; border-radius:20px; background:var(--accent-soft); border:1px solid var(--line); margin-bottom:10px; }
     .station-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
     .station-label { color:var(--accent); font-size:14px; font-weight:900; }
     .station-controls { display:flex; align-items:center; gap:6px; }
+    .cal-color-input { width:36px; min-height:34px; height:34px; padding:2px; border-radius:10px; cursor:pointer; flex:0 0 auto; }
+    .cal-enable-label { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:800; color:var(--text); cursor:pointer; }
+    .cal-enable-label input[type="checkbox"] { width:16px; min-height:16px; height:16px; margin:0; padding:0; accent-color:var(--accent); }
     .move-station-btn,.remove-station-btn { min-height:34px; border:1px solid var(--line); border-radius:12px; padding:0 10px; background:var(--card); font-size:13px; font-weight:900; cursor:pointer; }
     .move-station-btn { color:var(--text); }
     .move-station-btn:disabled { opacity:.38; cursor:not-allowed; }
@@ -96,13 +121,35 @@
     button:active { transform:scale(.985); }
     .settings-credit { margin-top:12px; text-align:center; font-size:9px; line-height:1.2; }
     .settings-credit a { color:var(--muted); text-decoration:none; opacity:.55; } .settings-credit a:active { opacity:.85; }
+    .toast-banner { position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:80; max-width:min(92vw,480px); padding:11px 16px; border-radius:16px; background:var(--card-solid); color:var(--text); border:1px solid var(--line); box-shadow:0 14px 36px rgba(0,0,0,.22); font-size:13px; font-weight:800; line-height:1.4; cursor:pointer; display:flex; align-items:center; gap:8px; }
+    .toast-banner[hidden] { display:none; }
+    .toast-banner.is-ok { border-color:rgba(22,163,74,.45); }
+    .toast-banner.is-error { border-color:rgba(220,38,38,.45); color:var(--red); }
+    .modal-backdrop.qr-backdrop { z-index:60; }
+    .qr-modal { max-width:460px; }
+    .qr-options { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+    .qr-check-label { display:inline-flex; align-items:center; gap:6px; margin:0; font-size:14px; font-weight:800; color:var(--text); cursor:pointer; }
+    .qr-check-label input[type="checkbox"] { width:18px; min-height:18px; height:18px; margin:0; padding:0; accent-color:var(--accent); }
+    .qr-check-label.is-disabled { opacity:.45; cursor:not-allowed; }
+    .qr-svg-wrap { display:flex; align-items:center; justify-content:center; padding:14px; border-radius:20px; background:#ffffff; border:1px solid var(--line); min-height:240px; }
+    .qr-svg-wrap svg { width:100%; max-width:290px; height:auto; display:block; }
+    .qr-empty-msg { color:#475569; font-size:14px; font-weight:800; text-align:center; padding:18px 10px; line-height:1.5; }
+    .qr-meta { margin-top:10px; font-size:12px; font-weight:700; color:var(--muted); text-align:center; line-height:1.45; }
+    .qr-warn { margin-top:10px; padding:9px 12px; border-radius:14px; background:rgba(234,88,12,.12); color:#c2410c; font-size:12px; font-weight:800; line-height:1.45; }
+    [data-theme="dark"] .qr-warn { color:#fdba74; }
+    .qr-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .worker-guide { margin-top:8px; padding:10px 12px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.5; }
+    .worker-guide summary { cursor:pointer; font-weight:900; color:var(--accent); }
+    .worker-code { margin:8px 0; padding:10px; border-radius:12px; background:var(--accent-soft); color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.45; overflow-x:auto; white-space:pre; }
+    .copy-worker-btn { min-height:36px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--card-solid); color:var(--text); font-size:12px; font-weight:800; cursor:pointer; }
     @media (min-width:600px) { .dashboard-grid{grid-template-columns:minmax(0,1.25fr) minmax(280px,.8fr);} .icloud-calendar-list{max-height:560px;} }
-    @media (min-width:640px) { .modal-backdrop{align-items:center;} .form-grid{grid-template-columns:1.1fr .9fr;} .station-box .form-grid{grid-template-columns:.75fr 1fr 1fr;} .gmb-helper-grid{grid-template-columns:.8fr 1fr 1.2fr 1.4fr;} .route-dot{width:calc(20% - 7px);} }
+    @media (min-width:640px) { .modal-backdrop{align-items:center;} .form-grid{grid-template-columns:1.1fr .9fr;} .station-box .form-grid{grid-template-columns:.75fr 1fr 1fr;} .calendar-box .form-grid{grid-template-columns:.8fr 1.6fr;} .gmb-helper-grid{grid-template-columns:.8fr 1fr 1.2fr 1.4fr;} .route-dot{width:calc(20% - 7px);} }
     @media (max-width:599px) { .calendar-panel{margin-top:14px;} }
-    @media (max-width:390px) { body{padding-left:8px;padding-right:8px;} .topbar{grid-template-columns:42px 1fr 42px 42px;} .gear-btn,.status-dot,.refresh-btn{width:42px;height:42px;} .route-dot{width:calc(33.333% - 6px);min-height:86px;border-radius:19px;} .settings-actions{grid-template-columns:1fr;} }
+    @media (max-width:390px) { body{padding-left:8px;padding-right:8px;} .topbar{grid-template-columns:42px 1fr 42px 42px;} .gear-btn,.status-dot,.refresh-btn{width:42px;height:42px;} .route-dot{width:calc(33.333% - 6px);min-height:86px;border-radius:19px;} .settings-actions,.qr-actions{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
   <main class="app">
     <section class="topbar">
       <button class="gear-btn" id="openSettingsBtn" type="button" aria-label="設定">⚙</button>
@@ -118,8 +165,20 @@
           <div id="weatherContent" class="weather-error">正在讀取香港天文台資料…</div>
         </section>
         <section class="calendar-panel">
-          <div class="calendar-head"><div class="calendar-title">今日行程</div><div class="calendar-subtitle">Apple 日曆</div></div>
-          <div class="gcal-frame-wrap"><div id="appleCalendarList" class="icloud-calendar-list"><div class="icloud-calendar-status">正在讀取 Apple 日曆…</div></div></div>
+          <div class="calendar-head">
+            <div class="calendar-head-left">
+              <div class="calendar-title">行程</div>
+              <select id="calendarRangeQuick" class="calendar-range-select" aria-label="日曆顯示範圍">
+                <option value="1">今天</option>
+                <option value="7">7 天</option>
+                <option value="30" selected>30 天</option>
+                <option value="90">90 天</option>
+                <option value="0">全部未來</option>
+              </select>
+            </div>
+            <div class="calendar-subtitle" id="calendarUpdated">Apple 日曆</div>
+          </div>
+          <div class="gcal-frame-wrap"><div id="appleCalendarList" class="icloud-calendar-list"><div class="icloud-calendar-status">請按左上角 ⚙ 新增 Apple / iCloud 公開日曆連結。</div></div></div>
         </section>
       </aside>
     </div>
@@ -133,23 +192,78 @@
         <div><label for="refreshSeconds">更新時間</label><select id="refreshSeconds"><option value="15">每 15 秒</option><option value="30" selected>每 30 秒</option><option value="60">每 60 秒</option></select></div>
         <div><label for="themeSelect">畫面模式</label><select id="themeSelect"><option value="light">淺色模式</option><option value="dark">深色模式</option></select></div>
       </div>
-      <div class="settings-note">系統會自動列出每個車站的所有巴士路線。可加入多個車站；KMB/LWB 使用 KMB API；城巴 CTB 使用 DATA.GOV.HK 指定車站 ETA API。<br><strong>綠色小巴 GMB 詳細加入方法：</strong><br>1. 先把「巴士公司」選為 GMB，可使用上方快速選單或手動輸入三段格式：<strong>路線ID-方向序號-站序</strong>，例如：2001227-2-1。<br>2. 「顯示名稱」可輸入你想顯示的站名，例如：旺角站、小西灣、觀塘碼頭。<br>3. 「小巴路線編號（顯示用）」請輸入乘客平時見到的路線號，例如：1、16、16A、69A。<br>4. 按「儲存並更新」後，畫面會以你輸入的路線號顯示 ETA。<br>5. 若顯示不到 ETA，請先檢查三段 ID 是否正確，特別是方向序號和站序。<br><strong>如何查 GMB 三段 ID：</strong><br>A. 先試地區路線清單：<a href="https://data.etagmb.gov.hk/route/HKI" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI</a>、<a href="https://data.etagmb.gov.hk/route/KLN" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/KLN</a>、<a href="https://data.etagmb.gov.hk/route/NT" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/NT</a><br>B. 確認地區後，再查指定路線，例如：<a href="https://data.etagmb.gov.hk/route/HKI/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI/1</a><br>C. 由路線資料找出 route_id 後，再查方向及各站，例如：<a href="https://data.etagmb.gov.hk/route-stop/2001227/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/1</a> 或 <a href="https://data.etagmb.gov.hk/route-stop/2001227/2" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/2</a><br>D. 找到目標站的 stop_seq 後，把三個值合併成：路線ID-方向序號-站序。<br><strong>地區 region 常用值：</strong>HKI、KLN、NT。<br>唔知道 Stop ID？可到 <a href="https://hkbushub.netlify.app" target="_blank" rel="noopener noreferrer">hkbushub.netlify.app</a> 查詢巴士站 ID。</div>
+      <div class="settings-section-title">Apple / iCloud 日曆（ICS）</div>
+      <div id="calendarList"></div>
+      <button class="add-station-btn" id="addCalendarBtn" type="button">＋ 新增日曆</button>
+      <div class="form-grid" style="margin-top:6px;">
+        <div><label for="calendarRangeDays">日曆顯示範圍</label><select id="calendarRangeDays"><option value="1">今天</option><option value="7">未來 7 天</option><option value="30" selected>未來 30 天</option><option value="90">未來 90 天</option><option value="0">全部未來</option></select></div>
+        <div><label for="calendarProxyUrl">自訂日曆代理 URL（選填）</label><input id="calendarProxyUrl" type="url" autocomplete="off" placeholder="例如：https://xxx.workers.dev/?url=" /></div>
+      </div>
+      <details class="worker-guide">
+        <summary>如何免費部署私人 Cloudflare Worker 代理（最穩定，1 分鐘完成）</summary>
+        <div style="margin-top:6px;">免費公開代理經常限流或逾時。建議到 Cloudflare Dashboard → <strong>Workers &amp; Pages</strong> → <strong>Create Worker</strong>，貼上以下只允許 iCloud / Google 日曆的程式碼並 Deploy，再將所得網址（<code>https://你的名稱.workers.dev/?url=</code>）填入上方欄位（亦可透過 QR Code 一併轉移到平板）：</div>
+        <pre class="worker-code" id="workerSnippet">export default {
+  async fetch(req) {
+    const u = new URL(req.url).searchParams.get("url");
+    if (!u) return new Response("Missing ?url=", { status: 400 });
+    const t = new URL(u);
+    const okHost = t.hostname === "calendar.google.com" || t.hostname.endsWith(".icloud.com");
+    if (!["http:", "https:"].includes(t.protocol) || !okHost) {
+      return new Response("Forbidden host", { status: 403 });
+    }
+    const r = await fetch(t.toString(), { headers: { "User-Agent": "BusETA-ICS/1.0" } });
+    return new Response(r.body, {
+      status: r.status,
+      headers: {
+        "Content-Type": r.headers.get("Content-Type") || "text/calendar; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+};</pre>
+        <button type="button" class="copy-worker-btn" id="copyWorkerCodeBtn">複製 Worker 程式碼</button>
+      </details>
+      <div class="settings-note">系統會自動列出每個車站的所有巴士路線。可加入多個車站；KMB/LWB 使用 KMB API；城巴 CTB 使用 DATA.GOV.HK 指定車站 ETA API。<br><strong>Apple / iCloud 日曆加入方法：</strong><br>在 Apple 日曆將指定日曆設為「公開日曆」，複製其 <code>webcal://</code> 或 <code>https://</code> 連結貼到上方即可（系統會自動轉換 <code>webcal://</code>）。如需更穩定快速讀取，可填入自訂 Cloudflare Worker 代理 URL（支援 <code>?url=</code> 或 <code>{url}</code> 範本）。可按下方「轉移 QR Code」直接產生二維碼，讓 Android 平板或另一部手機掃描並自動匯入車站及日曆設定。<br><strong>綠色小巴 GMB 詳細加入方法：</strong><br>1. 先把「巴士公司」選為 GMB，可使用上方快速選單或手動輸入三段格式：<strong>路線ID-方向序號-站序</strong>，例如：2001227-2-1。<br>2. 「顯示名稱」可輸入你想顯示的站名，例如：旺角站、小西灣、觀塘碼頭。<br>3. 「小巴路線編號（顯示用）」請輸入乘客平時見到的路線號，例如：1、16、16A、69A。<br>4. 按「儲存並更新」後，畫面會以你輸入的路線號顯示 ETA。<br>5. 若顯示不到 ETA，請先檢查三段 ID 是否正確，特別是方向序號和站序。<br><strong>如何查 GMB 三段 ID：</strong><br>A. 先試地區路線清單：<a href="https://data.etagmb.gov.hk/route/HKI" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI</a>、<a href="https://data.etagmb.gov.hk/route/KLN" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/KLN</a>、<a href="https://data.etagmb.gov.hk/route/NT" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/NT</a><br>B. 確認地區後，再查指定路線，例如：<a href="https://data.etagmb.gov.hk/route/HKI/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route/HKI/1</a><br>C. 由路線資料找出 route_id 後，再查方向及各站，例如：<a href="https://data.etagmb.gov.hk/route-stop/2001227/1" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/1</a> 或 <a href="https://data.etagmb.gov.hk/route-stop/2001227/2" target="_blank" rel="noopener noreferrer">https://data.etagmb.gov.hk/route-stop/2001227/2</a><br>D. 找到目標站的 stop_seq 後，把三個值合併成：路線ID-方向序號-站序。<br><strong>地區 region 常用值：</strong>HKI、KLN、NT。<br>唔知道 Stop ID？可到 <a href="https://hkbushub.netlify.app" target="_blank" rel="noopener noreferrer">hkbushub.netlify.app</a> 查詢巴士站 ID。</div>
       <div class="settings-actions">
         <button class="primary" id="saveSettingsBtn" type="button">儲存並更新</button>
+        <button class="secondary" id="openQrTransferBtn" type="button">轉移 QR Code</button>
         <button class="secondary" id="copyShareUrlBtn" type="button">複製分享連結</button>
         <button class="secondary" id="exportSettingsBtn" type="button">匯出設定</button>
         <button class="secondary" id="importSettingsBtn" type="button">匯入設定</button>
-        <button class="secondary" id="cancelSettingsBtn" type="button" style="grid-column:1 / -1;">取消</button>
+        <button class="secondary" id="cancelSettingsBtn" type="button">取消</button>
         <input id="importSettingsFile" type="file" accept="application/json,.json" hidden />
       </div>
       <div class="settings-credit"><a href="https://www.threads.com/@bbbeeennnhk" target="_blank" rel="noopener noreferrer">由 Threads@bbbeeennnhk 制作</a></div>
     </div>
   </section>
+  <section class="modal-backdrop qr-backdrop" id="qrBackdrop" aria-hidden="true">
+    <div class="settings-modal qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="qrModalTitle">轉移設定 QR Code</div>
+        <button class="close-btn" id="closeQrBtn" type="button" aria-label="關閉 QR Code">×</button>
+      </div>
+      <div class="qr-options">
+        <label class="qr-check-label" id="qrIncludeStationsLabel"><input type="checkbox" id="qrIncludeStations" checked /> 包含車站設定</label>
+        <label class="qr-check-label" id="qrIncludeCalendarsLabel"><input type="checkbox" id="qrIncludeCalendars" checked /> 包含日曆設定</label>
+      </div>
+      <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+      <div class="qr-meta" id="qrMeta"></div>
+      <div class="qr-warn" id="qrWarn" hidden></div>
+      <div class="settings-note" style="margin-top:10px;">使用 Android 平板相機或 QR 掃描器掃描上方條碼，開啟網址後會自動匯入並儲存設定（連結中的個人日曆資料只保留於 <code>#</code> 之後，不會傳送到伺服器，匯入後亦會自動從網址列清除）。</div>
+      <div class="qr-actions">
+        <button class="primary" id="copyTransferUrlBtn" type="button">複製轉移連結</button>
+        <button class="secondary" id="closeQrFooterBtn" type="button">關閉</button>
+      </div>
+    </div>
+  </section>
   <script>
     const els = {
+      toastBanner:document.getElementById("toastBanner"),
       openSettingsBtn:document.getElementById("openSettingsBtn"), settingsBackdrop:document.getElementById("settingsBackdrop"),
       closeSettingsBtn:document.getElementById("closeSettingsBtn"), cancelSettingsBtn:document.getElementById("cancelSettingsBtn"),
-      saveSettingsBtn:document.getElementById("saveSettingsBtn"), copyShareUrlBtn:document.getElementById("copyShareUrlBtn"),
+      saveSettingsBtn:document.getElementById("saveSettingsBtn"), openQrTransferBtn:document.getElementById("openQrTransferBtn"),
+      copyShareUrlBtn:document.getElementById("copyShareUrlBtn"),
       exportSettingsBtn:document.getElementById("exportSettingsBtn"), importSettingsBtn:document.getElementById("importSettingsBtn"),
       importSettingsFile:document.getElementById("importSettingsFile"), addStationBtn:document.getElementById("addStationBtn"),
       stationList:document.getElementById("stationList"), refreshSeconds:document.getElementById("refreshSeconds"),
@@ -157,33 +271,65 @@
       systemDate:document.getElementById("systemDate"), statusDot:document.getElementById("statusDot"),
       forceRefreshBtn:document.getElementById("forceRefreshBtn"), weatherPanel:document.getElementById("weatherPanel"),
       weatherContent:document.getElementById("weatherContent"), weatherUpdated:document.getElementById("weatherUpdated"),
-      stationsWrap:document.getElementById("stationsWrap")
+      stationsWrap:document.getElementById("stationsWrap"),
+      calendarUpdated:document.getElementById("calendarUpdated"), calendarRangeQuick:document.getElementById("calendarRangeQuick"),
+      calendarList:document.getElementById("calendarList"), addCalendarBtn:document.getElementById("addCalendarBtn"),
+      calendarRangeDays:document.getElementById("calendarRangeDays"), calendarProxyUrl:document.getElementById("calendarProxyUrl"),
+      workerSnippet:document.getElementById("workerSnippet"), copyWorkerCodeBtn:document.getElementById("copyWorkerCodeBtn"),
+      qrBackdrop:document.getElementById("qrBackdrop"), closeQrBtn:document.getElementById("closeQrBtn"),
+      closeQrFooterBtn:document.getElementById("closeQrFooterBtn"),
+      qrIncludeStations:document.getElementById("qrIncludeStations"), qrIncludeStationsLabel:document.getElementById("qrIncludeStationsLabel"),
+      qrIncludeCalendars:document.getElementById("qrIncludeCalendars"), qrIncludeCalendarsLabel:document.getElementById("qrIncludeCalendarsLabel"),
+      qrSvgWrap:document.getElementById("qrSvgWrap"), qrMeta:document.getElementById("qrMeta"),
+      qrWarn:document.getElementById("qrWarn"), copyTransferUrlBtn:document.getElementById("copyTransferUrlBtn")
     };
 
     const DEFAULT_TITLE="香港巴士到站時間 ETA";
     const WIDGET_REFRESH_MS=10*60*1000;
-    const ICLOUD_CALENDAR_URL="https://p403-calendars.icloud.com/published/2/MTkzNDE2OTY4MTE5MzQxNlzQGcyICSJVw2Ja5NxAq_AmN_Dfc9Q3KC9ptgy8EYEncaFPqwa6tWJ1JP8qLLpidQfykMSqTUvIWarN9Vyf8z8";
-    const ICS_CACHE_KEY="hkBusEtaIcsCache";
+    const PUBLIC_CAL_REFRESH_MS=30*60*1000;
+    const LEGACY_ICS_CACHE_KEY="hkBusEtaIcsCache";
+    const CAL_CACHE_KEY="hkBusEtaCalCacheV2";
     const SETTINGS_STORAGE_KEY="hkBusEtaSettings";
     const VALID_COMPANIES=new Set(["KMB","CTB","GMB"]);
+    const CALENDAR_COLORS=["#2563eb","#16a34a","#ea580c","#9333ea","#e11d48","#0891b2","#ca8a04"];
+    const VALID_CAL_RANGES=new Set([1,7,30,90,0]);
+    function parseCalendarRange(v,fallback=30){
+      if(v===null||v===undefined||v===""||typeof v==="boolean")return fallback;
+      const n=Number(v);
+      return VALID_CAL_RANGES.has(n)?n:fallback;
+    }
 
     const fmtTime24=new Intl.DateTimeFormat("zh-Hant-HK",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
     const fmtClock24=new Intl.DateTimeFormat("zh-Hant-HK",{hour:"2-digit",minute:"2-digit",hour12:false});
     const fmtDateHk=new Intl.DateTimeFormat("zh-Hant-HK",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"});
-    const fmtCalDate=new Intl.DateTimeFormat("en-GB",{month:"short",day:"2-digit",weekday:"short"});
-    const fmtCalTime=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:true});
+    const fmtCalDayHk=new Intl.DateTimeFormat("zh-Hant-HK",{month:"numeric",day:"numeric",weekday:"short"});
 
     let timer=null, nextRefreshAt=0, lastWidgetRefreshAt=0;
     let statusState="idle";
     let committedRefreshSeconds="30";
     let fetchSeq=0, etaAbortController=null;
-    let weatherSeq=0, calSeq=0;
+    let weatherSeq=0, calSeq=0, calAbortController=null;
     let weatherLoaded=false;
     const COPY_SHARE_LABEL="複製分享連結";
+    const COPY_TRANSFER_LABEL="複製轉移連結";
+    const COPY_WORKER_LABEL="複製 Worker 程式碼";
     let copyShareResetTimer=null;
+    let copyTransferResetTimer=null;
+    let copyWorkerResetTimer=null;
+    let toastTimer=null;
+    let currentTransferUrl="";
     let stopData={}, stopErrors={}, stopNotices={}, lastUpdatedByStop={};
     let stationSettings=[createEmptyStation()];
     let draftStations=[createEmptyStation()];
+    let committedCalendars=[];
+    let draftCalendars=[];
+    let committedCalendarRangeDays=30;
+    let committedCalendarProxy="";
+    let calendarEventsInMemory=[];
+    let calendarLastSyncedAt=0;
+    let calendarFetchState="idle";
+    let lastCalendarTickMinute=-1;
+    const expandedEventKeys=new Set();
     let settingsSnapshot=null;
 
     const gmbCache={
@@ -208,6 +354,63 @@
     function sanitizeStations(list){
       const cleaned=cloneStations(Array.isArray(list)?list:[]).filter((s,i,arr)=>isStationPopulated(s)||arr.length===1);
       return cleaned.length?cleaned:[createEmptyStation()];
+    }
+
+    function normalizeCalendarUrl(v){
+      const raw=String(v||"").trim();
+      if(!raw)return"";
+      const httpified=raw.replace(/^webcal:\/\//i,"https://");
+      try{
+        const u=new URL(httpified);
+        if(u.protocol!=="http:"&&u.protocol!=="https:")return"";
+        return u.toString();
+      }catch{
+        return"";
+      }
+    }
+    function normalizeCalendarColor(v,idx=0){
+      const s=String(v||"").trim();
+      return/^#[0-9a-f]{6}$/i.test(s)?s.toLowerCase():CALENDAR_COLORS[idx%CALENDAR_COLORS.length];
+    }
+    function normalizeProxyUrl(v){
+      const raw=String(v||"").trim();
+      if(!raw)return"";
+      try{
+        const probe=raw.replace(/\{url\}/g,"https%3A%2F%2Fexample.com");
+        const u=new URL(probe);
+        if(u.protocol!=="http:"&&u.protocol!=="https:")return"";
+        return raw;
+      }catch{
+        return"";
+      }
+    }
+    function buildCustomProxyUrl(proxyTemplate,targetUrl){
+      const encoded=encodeURIComponent(targetUrl);
+      if(proxyTemplate.includes("{url}"))return proxyTemplate.replace(/\{url\}/g,encoded);
+      if(/[?&=]$/.test(proxyTemplate))return proxyTemplate+encoded;
+      return proxyTemplate+(proxyTemplate.includes("?")?"&url=":"?url=")+encoded;
+    }
+    function createEmptyCalendar(idx=0){
+      return{name:"",url:"",color:CALENDAR_COLORS[idx%CALENDAR_COLORS.length],enabled:true};
+    }
+    function cloneCalendars(list){
+      return(Array.isArray(list)?list:[]).map((c,i)=>({
+        name:String(c?.name||"").trim(),
+        url:normalizeCalendarUrl(c?.url||"")||String(c?.url||"").trim(),
+        color:normalizeCalendarColor(c?.color,i),
+        enabled:c?.enabled!==false
+      }));
+    }
+    function sanitizeCalendars(list){
+      return(Array.isArray(list)?list:[]).map((c,i)=>({
+        name:String(c?.name||"").trim(),
+        url:normalizeCalendarUrl(c?.url||""),
+        color:normalizeCalendarColor(c?.color,i),
+        enabled:c?.enabled!==false
+      })).filter(c=>c.url);
+    }
+    function calendarFingerprint(cals){
+      return sanitizeCalendars(cals).filter(c=>c.enabled).map(c=>`${c.url}|${c.color}|${c.name}`).join(";;");
     }
 
     /* ---------------- GMB 輔助選單 API 讀取 ---------------- */
@@ -703,6 +906,7 @@
       const stripped=String(block||"").replace(/BEGIN:VALARM[\s\S]*?END:VALARM/gi,"");
       const fields={};
       const exdates=[];
+      const rdates=[];
       stripped.split(/\r?\n/).forEach(line=>{
         const match=line.match(/^([A-Z-]+)(;[^:]*)?:(.*)$/);
         if(!match)return;
@@ -713,6 +917,10 @@
           rawVal.split(",").forEach(v=>{const t=v.trim();if(t)exdates.push({value:t,params});});
           return;
         }
+        if(key==="RDATE"){
+          rawVal.split(",").forEach(v=>{const t=v.trim();if(t)rdates.push({value:t,params});});
+          return;
+        }
         if(key==="DTSTART"||key==="DTEND"||key==="RECURRENCE-ID"){
           if(fields[key]==null){fields[key]=rawVal.trim();fields[key+"_PARAMS"]=params;}
           return;
@@ -720,8 +928,27 @@
         if(fields[key]==null)fields[key]=decodeIcsText(rawVal);
       });
       fields.EXDATE_LIST=exdates;
+      fields.RDATE_LIST=rdates;
       return fields;
     }
+    function extractSafeEventUrl(urlField,description){
+      const candidates=[];
+      const direct=String(urlField||"").trim();
+      if(direct)candidates.push(direct);
+      const desc=String(description||"");
+      const matches=desc.match(/https?:\/\/[^\s<>()"']+/gi)||[];
+      for(const m of matches){
+        candidates.push(m.replace(/[.,;:!?\])]+$/,""));
+      }
+      for(const c of candidates){
+        try{
+          const u=new URL(c);
+          if(u.protocol==="http:"||u.protocol==="https:")return u.toString();
+        }catch{}
+      }
+      return"";
+    }
+    const WEEKDAY_INDEX={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
     function parseRRule(rrule){
       if(!rrule)return null;
       const parts={};
@@ -733,7 +960,9 @@
         count:parts.COUNT?Math.max(1,parseInt(parts.COUNT,10)||0)||null:null,
         until:null,
         byday:parts.BYDAY?parts.BYDAY.split(",").map(s=>s.trim().toUpperCase()).filter(Boolean):null,
-        bymonthday:parts.BYMONTHDAY?parts.BYMONTHDAY.split(",").map(s=>parseInt(s,10)).filter(n=>!isNaN(n)&&n!==0):null
+        bymonthday:parts.BYMONTHDAY?parts.BYMONTHDAY.split(",").map(s=>parseInt(s,10)).filter(n=>!isNaN(n)&&n!==0):null,
+        bymonth:parts.BYMONTH?parts.BYMONTH.split(",").map(s=>parseInt(s,10)).filter(n=>!isNaN(n)&&n>=1&&n<=12).map(n=>n-1):null,
+        wkst:parts.WKST&&WEEKDAY_INDEX[parts.WKST.trim().toUpperCase()]!=null?WEEKDAY_INDEX[parts.WKST.trim().toUpperCase()]:1
       };
       if(parts.UNTIL){
         const u=parseIcsDate(parts.UNTIL);
@@ -743,7 +972,6 @@
       }
       return rule;
     }
-    const WEEKDAY_INDEX={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
     function daysInMonth(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate();}
     function wallToEventDate(y,m,d,base){
       const w=base.wall||{h:base.date.getHours(),mi:base.date.getMinutes(),s:base.date.getSeconds()};
@@ -792,10 +1020,14 @@
       const anchorDay=baseWall.d;
 
       if(rule.freq==="WEEKLY"&&rule.byday&&rule.byday.length){
-        const sortedDays=Array.from(new Set(rule.byday.map(c=>WEEKDAY_INDEX[c.slice(-2)]).filter(i=>i!=null))).sort((a,b)=>a-b);
-        if(!sortedDays.length)return out;
+        const wkst=rule.wkst??1;
+        const sortedOffsets=Array.from(new Set(
+          rule.byday.map(c=>WEEKDAY_INDEX[c.slice(-2)]).filter(i=>i!=null).map(wd=>(wd-wkst+7)%7)
+        )).sort((a,b)=>a-b);
+        if(!sortedOffsets.length)return out;
         const baseWeekday=new Date(Date.UTC(baseWall.y,baseWall.m,baseWall.d)).getUTCDay();
-        const weekStartWall=addWallDays(baseWall.y,baseWall.m,baseWall.d,-baseWeekday);
+        const offsetFromWkst=(baseWeekday-wkst+7)%7;
+        const weekStartWall=addWallDays(baseWall.y,baseWall.m,baseWall.d,-offsetFromWkst);
         const weekStartDate=wallToEventDate(weekStartWall.y,weekStartWall.m,weekStartWall.d,base);
         let iterWeek=0;
         if(!rule.count&&weekStartDate<windowStart){
@@ -807,11 +1039,11 @@
           steps++;
           const weekOriginWall=addWallDays(weekStartWall.y,weekStartWall.m,weekStartWall.d,iterWeek*7*rule.interval);
           if(wallToEventDate(weekOriginWall.y,weekOriginWall.m,weekOriginWall.d,base)>limitEnd)break;
-          for(const idx of sortedDays){
-            const occWall=addWallDays(weekOriginWall.y,weekOriginWall.m,weekOriginWall.d,idx);
+          for(const off of sortedOffsets){
+            const occWall=addWallDays(weekOriginWall.y,weekOriginWall.m,weekOriginWall.d,off);
             const occ=wallToEventDate(occWall.y,occWall.m,occWall.d,base);
             if(occ<base.date)continue;
-            if(occ>limitEnd)break;
+            if(occ>limitEnd)return out;
             emittedTotal++;
             if(occ>=windowStart)out.push(occ);
             if(rule.count&&emittedTotal>=rule.count)return out;
@@ -859,6 +1091,7 @@
       }
 
       if(rule.freq==="YEARLY"){
+        const months=(rule.bymonth&&rule.bymonth.length)?Array.from(new Set(rule.bymonth)).sort((a,b)=>a-b):[baseWall.m];
         let step=0;
         if(!rule.count&&base.date<windowStart){
           step=Math.max(0,Math.floor((windowStart.getFullYear()-baseWall.y)/rule.interval)-1);
@@ -868,13 +1101,24 @@
           steps++;
           const y=baseWall.y+step*rule.interval;
           if(wallToEventDate(y,0,1,base)>limitEnd)break;
-          if(anchorDay<=daysInMonth(y,baseWall.m)){
-            const occ=wallToEventDate(y,baseWall.m,anchorDay,base);
-            if(occ>limitEnd)break;
-            if(occ>=base.date){
+          for(const m of months){
+            let candidates;
+            if(rule.byday&&rule.byday.length){
+              candidates=getMonthlyByDayDates(y,m,rule.byday,base);
+            }else if(rule.bymonthday&&rule.bymonthday.length){
+              const total=daysInMonth(y,m);
+              candidates=Array.from(new Set(rule.bymonthday.map(d=>d>0?d:total+1+d).filter(d=>d>=1&&d<=total)))
+                .sort((a,b)=>a-b)
+                .map(d=>wallToEventDate(y,m,d,base));
+            }else{
+              candidates=anchorDay<=daysInMonth(y,m)?[wallToEventDate(y,m,anchorDay,base)]:[];
+            }
+            for(const occ of candidates){
+              if(occ<base.date)continue;
+              if(occ>limitEnd)return out;
               emittedTotal++;
               if(occ>=windowStart)out.push(occ);
-              if(rule.count&&emittedTotal>=rule.count)break;
+              if(rule.count&&emittedTotal>=rule.count)return out;
             }
           }
           step++;
@@ -922,12 +1166,15 @@
       return{spanDays:0,durationMs:durMs,endDate:new Date(start.date.getTime()+durMs)};
     }
 
-    function parseIcs(ics){
+    function parseIcs(ics,meta={}){
+      const calName=String(meta.calName||"").trim();
+      const calColor=String(meta.calColor||"").trim();
+      const calUrl=String(meta.calUrl||"").trim();
       const cleaned=String(ics).replace(/^\uFEFF/,"");
       const unfolded=cleaned.replace(/\r?\n[ \t]/g,"");
       const now=new Date();
       const windowStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-14);
-      const horizonEnd=new Date(now.getTime()+90*24*60*60*1000);
+      const horizonEnd=new Date(now.getTime()+365*24*60*60*1000);
       const events=[];
       const overrides=new Map();
       const cancelledOverrides=new Set();
@@ -938,6 +1185,9 @@
         const fields=parseIcsLineFields(block);
         const start=parseIcsDate(fields.DTSTART,fields.DTSTART_PARAMS);
         const isCancelled=String(fields.STATUS||"").toUpperCase()==="CANCELLED";
+        const rawDesc=String(fields.DESCRIPTION||"").trim();
+        const description=rawDesc.length>600?rawDesc.slice(0,600)+"…":rawDesc;
+        const url=extractSafeEventUrl(fields.URL,rawDesc);
 
         if(fields["RECURRENCE-ID"]){
           const rec=parseIcsDate(fields["RECURRENCE-ID"],fields["RECURRENCE-ID_PARAMS"]);
@@ -947,25 +1197,42 @@
           if(!start)return;
           const endParsed=fields.DTEND?parseIcsDate(fields.DTEND,fields.DTEND_PARAMS):null;
           const span=computeSpanAndEnd(start,endParsed,fields.DURATION);
-          overrides.set(rKey,{title:fields.SUMMARY||"（沒有標題）",location:fields.LOCATION||"",uid:fields.UID||"",date:start.date,endDate:span.endDate,allDay:start.allDay});
+          overrides.set(rKey,{title:fields.SUMMARY||"（沒有標題）",location:fields.LOCATION||"",description,url,uid:fields.UID||"",date:start.date,endDate:span.endDate,spanDays:span.spanDays,allDay:start.allDay,calName,calColor,calUrl});
           return;
         }
         if(!start||isCancelled)return;
         const endParsed=fields.DTEND?parseIcsDate(fields.DTEND,fields.DTEND_PARAMS):null;
         const span=computeSpanAndEnd(start,endParsed,fields.DURATION);
-        const base={title:fields.SUMMARY||"（沒有標題）",location:fields.LOCATION||"",uid:fields.UID||"",...start,endDate:span.endDate,durationMs:span.durationMs,spanDays:span.spanDays};
+        const base={title:fields.SUMMARY||"（沒有標題）",location:fields.LOCATION||"",description,url,uid:fields.UID||"",...start,endDate:span.endDate,durationMs:span.durationMs,spanDays:span.spanDays,calName,calColor,calUrl};
         const rrule=parseRRule(fields.RRULE);
-        if(!rrule){events.push(base);return;}
+        const rdateDates=(fields.RDATE_LIST||[]).map(item=>{
+          const token=String(item.value||"").split("/")[0].trim();
+          const d=parseIcsDate(token,item.params);
+          return d?d.date:null;
+        }).filter(Boolean);
+        if(!rrule&&!rdateDates.length){events.push(base);return;}
         const exdateKeys=new Set((fields.EXDATE_LIST||[]).map(item=>{
           const d=parseIcsDate(item.value,item.params);
           return d?recurrenceKey(base.uid,d.date,d.allDay):null;
         }).filter(Boolean));
-        masters.push({base,rrule,exdateKeys});
+        masters.push({base,rrule,rdateDates,exdateKeys});
       });
 
       const consumedOverrides=new Set();
-      masters.forEach(({base,rrule,exdateKeys})=>{
-        const occurrences=expandRecurrence(base,rrule,windowStart,horizonEnd);
+      masters.forEach(({base,rrule,rdateDates,exdateKeys})=>{
+        const rawOccs=rrule?expandRecurrence(base,rrule,windowStart,horizonEnd):(base.date<=horizonEnd?[base.date]:[]);
+        const seenKeys=new Set();
+        const occurrences=[];
+        for(const d of rawOccs){
+          const k=recurrenceKey(base.uid,d,base.allDay);
+          if(!seenKeys.has(k)){seenKeys.add(k);occurrences.push(d);}
+        }
+        for(const rd of rdateDates){
+          if(rd<windowStart||rd>horizonEnd)continue;
+          const k=recurrenceKey(base.uid,rd,base.allDay);
+          if(!seenKeys.has(k)){seenKeys.add(k);occurrences.push(rd);}
+        }
+        occurrences.sort((a,b)=>a-b);
         occurrences.forEach(occDate=>{
           const rKey=recurrenceKey(base.uid,occDate,base.allDay);
           if(exdateKeys.has(rKey)||cancelledOverrides.has(rKey))return;
@@ -978,7 +1245,7 @@
           const endDate=base.allDay
             ?new Date(occDate.getFullYear(),occDate.getMonth(),occDate.getDate()+base.spanDays)
             :new Date(occDate.getTime()+base.durationMs);
-          events.push({title:base.title,location:base.location,uid:base.uid,date:occDate,endDate,allDay:base.allDay});
+          events.push({title:base.title,location:base.location,description:base.description,url:base.url,uid:base.uid,date:occDate,endDate,spanDays:base.spanDays,allDay:base.allDay,calName,calColor,calUrl});
         });
       });
       overrides.forEach((ov,key)=>{
@@ -987,134 +1254,460 @@
       return events;
     }
 
-    function eventIsRelevant(event){
+    function eventInRange(event,rangeDays=committedCalendarRangeDays){
       const now=new Date();
-      const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const nowMs=now.getTime();
+      const todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const unbounded=rangeDays===0;
+      const rangeEnd=unbounded?null:new Date(now.getFullYear(),now.getMonth(),now.getDate()+rangeDays);
       if(event.allDay){
-        const end=event.endDate||new Date(event.date.getTime()+86400000);
-        return end>today;
+        const end=event.endDate||new Date(event.date.getFullYear(),event.date.getMonth(),event.date.getDate()+1);
+        return end>todayStart&&(unbounded||event.date<rangeEnd);
       }
-      const end=event.endDate||new Date(event.date.getTime()+3600000);
-      return end>=now||event.date>=new Date(now.getTime()-3600000);
+      const endMs=event.endDate?event.endDate.getTime():event.date.getTime()+3600000;
+      return Math.max(endMs,event.date.getTime()+15*60000)>=nowMs&&(unbounded||event.date<rangeEnd);
     }
-    function eventDateLabel(event){
-      const dateText=fmtCalDate.format(event.date);
-      if(event.allDay)return dateText+"\nAll day";
-      return dateText+"\n"+fmtCalTime.format(event.date);
+    function eventIsRelevant(event){return eventInRange(event,committedCalendarRangeDays);}
+    function localDayKey(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+    function updateCalendarSubtitle(){
+      const sub=els.calendarUpdated;
+      if(!sub)return;
+      sub.classList.remove("is-warn");
+      const timeTxt=calendarLastSyncedAt?fmtClock24.format(new Date(calendarLastSyncedAt)):"";
+      if(calendarFetchState==="idle"){sub.textContent="未設定";}
+      else if(calendarFetchState==="loading"){sub.textContent="更新中…";}
+      else if(calendarFetchState==="ok"){sub.textContent=timeTxt?`已更新 ${timeTxt}`:"Apple 日曆";}
+      else if(calendarFetchState==="partial"){sub.textContent=`部分更新失敗${timeTxt?` · ${timeTxt}`:""}`;sub.classList.add("is-warn");}
+      else if(calendarFetchState==="stale"){sub.textContent=`⚠ 離線快取${timeTxt?` · ${timeTxt}`:""}`;sub.classList.add("is-warn");}
+      else if(calendarFetchState==="error"){sub.textContent="更新失敗";sub.classList.add("is-warn");}
+      else{sub.textContent="Apple 日曆";}
     }
-    function renderAppleCalendarEvents(events,stale){
+    function renderAppleCalendarEvents(eventsArg,staleArg){
       const list=document.getElementById("appleCalendarList");
       if(!list)return;
+      const sourceEvents=Array.isArray(eventsArg)?eventsArg:calendarEventsInMemory;
+      const isStale=staleArg!==undefined?Boolean(staleArg):(calendarFetchState==="stale");
+      lastCalendarTickMinute=Math.floor(Date.now()/60000);
+      updateCalendarSubtitle();
       list.replaceChildren();
-      list.classList.toggle("icloud-calendar-stale",!!stale);
-      const upcoming=events.filter(eventIsRelevant).sort((a,b)=>a.date-b.date).slice(0,12);
-      if(!upcoming.length){
+      list.classList.toggle("icloud-calendar-stale",isStale);
+
+      const activeCalCount=sanitizeCalendars(committedCalendars).filter(c=>c.enabled).length;
+      if(eventsArg===undefined&&!activeCalCount&&!sourceEvents.length){
+        const hint=document.createElement("div");
+        hint.className="icloud-calendar-status";
+        hint.innerHTML=`尚未設定 Apple / iCloud 日曆。<br>請按左上角 ⚙ 新增公開 ICS 日曆連結。`;
+        list.appendChild(hint);
+        return;
+      }
+      if(calendarFetchState==="error"&&!sourceEvents.length){
+        const errEl=document.createElement("div");
+        errEl.className="icloud-calendar-status";
+        errEl.textContent=committedCalendarProxy
+          ?"暫時未能讀取 Apple 日曆。請檢查公開日曆連結、自訂代理 URL 或網絡連線。"
+          :"暫時未能讀取 Apple 日曆（公開代理暫時繁忙或限流）。請稍後按 ↻ 重試，或在 ⚙ 設定填入免費自訂 Cloudflare Worker 代理 URL。";
+        list.appendChild(errEl);
+        return;
+      }
+
+      const now=new Date();
+      const nowMs=now.getTime();
+      const todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const tomorrowStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+      const todayKey=localDayKey(todayStart);
+      const tomorrowKey=localDayKey(tomorrowStart);
+
+      const filtered=sourceEvents.filter(ev=>eventInRange(ev,committedCalendarRangeDays));
+      if(!filtered.length){
         const empty=document.createElement("div");
         empty.className="icloud-calendar-status";
-        empty.textContent="未來沒有行程。";
+        empty.textContent=committedCalendarRangeDays===1?"今日沒有行程。":"未來沒有行程。";
         list.appendChild(empty);
         return;
       }
-      upcoming.forEach(event=>{
-        const row=document.createElement("div");
-        row.className="icloud-event";
-        const time=document.createElement("div");
-        time.className="icloud-event-time";
-        time.textContent=eventDateLabel(event);
-        const details=document.createElement("div");
-        const title=document.createElement("div");
-        title.className="icloud-event-title";
-        title.textContent=event.title;
-        details.appendChild(title);
-        if(event.location){
-          const loc=document.createElement("div");
-          loc.className="icloud-event-meta";
-          loc.textContent=event.location;
-          details.appendChild(loc);
+
+      const buckets=new Map();
+      for(const ev of filtered){
+        const evDay=new Date(ev.date.getFullYear(),ev.date.getMonth(),ev.date.getDate());
+        const bucketDate=(ev.allDay&&evDay<todayStart)?todayStart:evDay;
+        const key=localDayKey(bucketDate);
+        if(!buckets.has(key))buckets.set(key,{dayDate:bucketDate,events:[]});
+        buckets.get(key).events.push(ev);
+      }
+
+      const sortedDays=Array.from(buckets.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
+      let renderedCount=0;
+
+      for(const [dKey,bucket] of sortedDays){
+        if(renderedCount>=40)break;
+        bucket.events.sort((a,b)=>{
+          if(a.allDay!==b.allDay)return a.allDay?-1:1;
+          return a.date-b.date||(a.endDate-b.endDate);
+        });
+
+        const groupEl=document.createElement("div");
+        groupEl.className="cal-day-group";
+        const headerEl=document.createElement("div");
+        headerEl.className="cal-day-header";
+        if(dKey===todayKey||dKey===tomorrowKey){
+          const badge=document.createElement("span");
+          badge.className="cal-day-badge"+(dKey===todayKey?" is-today":"");
+          badge.textContent=dKey===todayKey?"今天":"明天";
+          headerEl.appendChild(badge);
         }
-        row.append(time,details);
-        list.appendChild(row);
-      });
+        const dayText=document.createElement("span");
+        dayText.textContent=fmtCalDayHk.format(bucket.dayDate);
+        headerEl.appendChild(dayText);
+        groupEl.appendChild(headerEl);
+
+        for(const event of bucket.events){
+          if(renderedCount>=40)break;
+          renderedCount++;
+
+          const row=document.createElement("div");
+          const hasExtra=Boolean(event.location||event.description||event.url);
+          const evKey=`${event.calUrl||""}|${event.uid||""}|${event.date.getTime()}|${event.title}`;
+          row.className="icloud-event"+(hasExtra?" is-expandable":"");
+
+          const timeCol=document.createElement("div");
+          timeCol.className="icloud-event-time";
+          if(event.allDay){
+            timeCol.textContent="全日";
+            const evStartDay=new Date(event.date.getFullYear(),event.date.getMonth(),event.date.getDate());
+            const endD=event.endDate||new Date(evStartDay.getFullYear(),evStartDay.getMonth(),evStartDay.getDate()+1);
+            const spanDays=Math.max(1,event.spanDays||Math.round((Date.UTC(endD.getFullYear(),endD.getMonth(),endD.getDate())-Date.UTC(evStartDay.getFullYear(),evStartDay.getMonth(),evStartDay.getDate()))/86400000));
+            if(spanDays>1){
+              const dayIdx=Math.min(spanDays,Math.max(1,Math.round((Date.UTC(bucket.dayDate.getFullYear(),bucket.dayDate.getMonth(),bucket.dayDate.getDate())-Date.UTC(evStartDay.getFullYear(),evStartDay.getMonth(),evStartDay.getDate()))/86400000)+1));
+              const spanEl=document.createElement("span");
+              spanEl.className="icloud-event-endtime";
+              spanEl.textContent=`第 ${dayIdx}/${spanDays} 天`;
+              timeCol.appendChild(spanEl);
+            }
+          }else{
+            timeCol.textContent=fmtClock24.format(event.date);
+            if(event.endDate&&event.endDate>event.date){
+              const endEl=document.createElement("span");
+              endEl.className="icloud-event-endtime";
+              const sameDay=localDayKey(event.date)===localDayKey(event.endDate);
+              endEl.textContent=sameDay?`–${fmtClock24.format(event.endDate)}`:`–${fmtCalDayHk.format(event.endDate)} ${fmtClock24.format(event.endDate)}`;
+              timeCol.appendChild(endEl);
+            }
+          }
+
+          const details=document.createElement("div");
+          const titleRow=document.createElement("div");
+          titleRow.className="icloud-event-title-row";
+          if(event.calColor){
+            const dot=document.createElement("span");
+            dot.className="cal-dot";
+            dot.style.background=event.calColor;
+            titleRow.appendChild(dot);
+          }
+          const titleEl=document.createElement("div");
+          titleEl.className="icloud-event-title";
+          titleEl.textContent=event.title;
+          titleRow.appendChild(titleEl);
+
+          if(!event.allDay){
+            const startMs=event.date.getTime();
+            const endMs=event.endDate?event.endDate.getTime():startMs+3600000;
+            if(startMs<=nowMs&&endMs>nowMs){
+              const pill=document.createElement("span");
+              pill.className="cal-status-pill is-now";
+              pill.textContent="進行中";
+              titleRow.appendChild(pill);
+            }else if(startMs>nowMs&&startMs-nowMs<=120*60000){
+              const mins=Math.max(1,Math.ceil((startMs-nowMs)/60000));
+              const pill=document.createElement("span");
+              pill.className="cal-status-pill is-soon";
+              pill.textContent=mins>=60?`${Math.floor(mins/60)} 小時${mins%60?` ${mins%60} 分`:""}後`:`${mins} 分鐘後`;
+              titleRow.appendChild(pill);
+            }
+          }
+          details.appendChild(titleRow);
+
+          const metaParts=[];
+          if(activeCalCount>1&&event.calName)metaParts.push(event.calName);
+          if(event.location)metaParts.push("📍 "+event.location);
+          if(metaParts.length){
+            const metaEl=document.createElement("div");
+            metaEl.className="icloud-event-meta";
+            metaEl.textContent=metaParts.join(" · ");
+            details.appendChild(metaEl);
+          }
+
+          if(hasExtra){
+            const extraEl=document.createElement("div");
+            extraEl.className="icloud-event-extra";
+            extraEl.hidden=!expandedEventKeys.has(evKey);
+            if(event.description){
+              const notesEl=document.createElement("div");
+              notesEl.className="icloud-event-notes";
+              notesEl.textContent=event.description;
+              extraEl.appendChild(notesEl);
+            }
+            const linksEl=document.createElement("div");
+            linksEl.className="icloud-event-links";
+            if(event.url){
+              const link=document.createElement("a");
+              link.className="icloud-event-link";
+              link.href=event.url;
+              link.target="_blank";
+              link.rel="noopener noreferrer";
+              link.textContent="🔗 開啟連結";
+              linksEl.appendChild(link);
+            }
+            if(event.location){
+              const mapLink=document.createElement("a");
+              mapLink.className="icloud-event-link";
+              mapLink.href="https://maps.google.com/?q="+encodeURIComponent(event.location);
+              mapLink.target="_blank";
+              mapLink.rel="noopener noreferrer";
+              mapLink.textContent="🗺 在地圖查看";
+              linksEl.appendChild(mapLink);
+            }
+            if(linksEl.childNodes.length)extraEl.appendChild(linksEl);
+            details.appendChild(extraEl);
+
+            const toggleExpand=e=>{
+              if(e.target?.closest?.("a"))return;
+              const open=extraEl.hidden;
+              extraEl.hidden=!open;
+              if(open)expandedEventKeys.add(evKey);
+              else expandedEventKeys.delete(evKey);
+              row.setAttribute("aria-expanded",String(open));
+            };
+            row.setAttribute("role","button");
+            row.setAttribute("tabindex","0");
+            row.setAttribute("aria-expanded",String(!extraEl.hidden));
+            row.addEventListener("click",toggleExpand);
+            row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleExpand(e);}});
+          }
+
+          row.append(timeCol,details);
+          groupEl.appendChild(row);
+        }
+        list.appendChild(groupEl);
+      }
+    }
+
+    function extractIcsFromProxyResponse(rawText) {
+      const text = String(rawText || "");
+      const trimmed = text.trim();
+      if (trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const contents = typeof parsed?.contents === "string" ? parsed.contents : "";
+          if (contents.includes("BEGIN:VCALENDAR") || contents.includes("BEGIN:VEVENT")) return contents;
+          const b64Idx = contents.indexOf(";base64,");
+          if (contents.startsWith("data:") && b64Idx !== -1) {
+            const bin = atob(contents.slice(b64Idx + 8).replace(/\s+/g, ""));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const decoded = new TextDecoder("utf-8").decode(bytes);
+            if (decoded.includes("BEGIN:VCALENDAR") || decoded.includes("BEGIN:VEVENT")) return decoded;
+          }
+        } catch {}
+      }
+      if (text.includes("BEGIN:VCALENDAR") || text.includes("BEGIN:VEVENT")) return text;
+      throw new Error("Invalid calendar data");
     }
 
     async function fetchViaProxy(url, signal) {
       const response = await fetch(url, { cache: "no-store", signal });
       if (!response.ok) throw new Error("HTTP " + response.status);
-      const ics = await response.text();
-      if (!ics.includes("BEGIN:VCALENDAR") && !ics.includes("BEGIN:VEVENT")) throw new Error("Invalid calendar data");
-      return ics;
+      return extractIcsFromProxyResponse(await response.text());
     }
 
-    async function fetchIcloudIcsRace() {
+    async function fetchIcsForUrl(url, parentSignal) {
+      if (parentSignal?.aborted) throw new DOMException("Aborted", "AbortError");
+      if (committedCalendarProxy) {
+        const proxyCtrl = new AbortController();
+        const onParentAbort = () => proxyCtrl.abort();
+        parentSignal?.addEventListener("abort", onParentAbort, { once: true });
+        const t = setTimeout(() => proxyCtrl.abort(), 8000);
+        try {
+          return await fetchViaProxy(buildCustomProxyUrl(committedCalendarProxy, url), proxyCtrl.signal);
+        } catch (err) {
+          if (parentSignal?.aborted) throw err;
+        } finally {
+          clearTimeout(t);
+          parentSignal?.removeEventListener("abort", onParentAbort);
+        }
+      }
       const proxyUrls = [
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(ICLOUD_CALENDAR_URL),
-        "https://corsproxy.io/?url=" + encodeURIComponent(ICLOUD_CALENDAR_URL),
-        "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(ICLOUD_CALENDAR_URL)
+        url,
+        "https://cors.eu.org/" + url,
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+        "https://api.allorigins.win/get?url=" + encodeURIComponent(url),
+        "https://api.cors.lol/?url=" + encodeURIComponent(url)
       ];
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 6000);
+      const onParentAbort = () => controller.abort();
+      parentSignal?.addEventListener("abort", onParentAbort, { once: true });
+      const timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const attempts = proxyUrls.map(url => fetchViaProxy(url, controller.signal));
+        const attempts = proxyUrls.map(pUrl => fetchViaProxy(pUrl, controller.signal));
         return await Promise.any(attempts);
       } catch {
         throw new Error("Failed to load iCloud Calendar (all proxies failed)");
       } finally {
         clearTimeout(timeout);
+        parentSignal?.removeEventListener("abort", onParentAbort);
         controller.abort();
       }
     }
 
-    function readIcsCache() {
+    function readCalCache() {
       try {
-        const raw = localStorage.getItem(ICS_CACHE_KEY);
+        const raw = localStorage.getItem(CAL_CACHE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.ics || !parsed.savedAt) return null;
-        return parsed;
+        if (!parsed || parsed.v !== 2 || !parsed.savedAt || !Array.isArray(parsed.events)) return null;
+        const events = parsed.events.map(ev => {
+          const date = new Date(ev.startMs);
+          const endDate = new Date(ev.endMs);
+          if (isNaN(date.getTime()) || isNaN(endDate.getTime())) return null;
+          return {
+            date, endDate,
+            spanDays: Number(ev.spanDays) || 0,
+            allDay: Boolean(ev.allDay),
+            title: String(ev.title || "（沒有標題）"),
+            location: String(ev.location || ""),
+            description: String(ev.description || ""),
+            url: String(ev.url || ""),
+            uid: String(ev.uid || ""),
+            calName: String(ev.calName || ""),
+            calColor: String(ev.calColor || ""),
+            calUrl: String(ev.calUrl || "")
+          };
+        }).filter(Boolean);
+        return { savedAt: parsed.savedAt, fingerprint: parsed.fingerprint || "", events };
       } catch { return null; }
     }
 
-    function writeIcsCache(ics) {
-      try { localStorage.setItem(ICS_CACHE_KEY, JSON.stringify({ ics, savedAt: Date.now() })); } catch {}
+    function writeCalCache(events, fingerprint) {
+      try {
+        const compact = events
+          .filter(ev => eventInRange(ev, 0))
+          .sort((a, b) => a.date - b.date)
+          .slice(0, 200)
+          .map(ev => ({
+            startMs: ev.date.getTime(),
+            endMs: (ev.endDate || ev.date).getTime(),
+            spanDays: ev.spanDays || 0,
+            allDay: Boolean(ev.allDay),
+            title: ev.title,
+            location: ev.location || "",
+            description: ev.description || "",
+            url: ev.url || "",
+            uid: ev.uid || "",
+            calName: ev.calName || "",
+            calColor: ev.calColor || "",
+            calUrl: ev.calUrl || ""
+          }));
+        localStorage.setItem(CAL_CACHE_KEY, JSON.stringify({ v: 2, savedAt: Date.now(), fingerprint, events: compact }));
+      } catch {}
     }
 
-    async function refreshAppleCalendar() {
+    async function refreshAppleCalendar(force = false) {
       const seq = ++calSeq;
+      calAbortController?.abort();
+      calAbortController = new AbortController();
+      const signal = calAbortController.signal;
+
       const list = document.getElementById("appleCalendarList");
       if (!list) return;
-      const cached = readIcsCache();
-      if (cached) {
-        try { renderAppleCalendarEvents(parseIcs(cached.ics), true); }
-        catch { list.innerHTML = '<div class="icloud-calendar-status">正在讀取 Apple 日曆…</div>'; }
-      } else {
+
+      const activeCalendars = sanitizeCalendars(committedCalendars).filter(c => c.enabled && c.url);
+      if (!activeCalendars.length) {
+        calendarEventsInMemory = [];
+        calendarLastSyncedAt = 0;
+        calendarFetchState = "idle";
+        renderAppleCalendarEvents();
+        return;
+      }
+
+      const fingerprint = calendarFingerprint(activeCalendars);
+      const cached = readCalCache();
+      if (!force && !committedCalendarProxy && cached && cached.fingerprint === fingerprint && (Date.now() - (cached.savedAt || 0)) < PUBLIC_CAL_REFRESH_MS) {
+        calendarEventsInMemory = cached.events;
+        calendarLastSyncedAt = cached.savedAt || 0;
+        calendarFetchState = "ok";
+        renderAppleCalendarEvents();
+        return;
+      }
+      if (!calendarEventsInMemory.length && cached && cached.fingerprint === fingerprint) {
+        calendarEventsInMemory = cached.events;
+        calendarLastSyncedAt = cached.savedAt || 0;
+        const ageMs = Date.now() - calendarLastSyncedAt;
+        calendarFetchState = ageMs > 30 * 60 * 1000 ? "stale" : "ok";
+        renderAppleCalendarEvents();
+      } else if (!calendarEventsInMemory.length) {
+        calendarFetchState = "loading";
+        updateCalendarSubtitle();
         list.innerHTML = '<div class="icloud-calendar-status">正在讀取 Apple 日曆…</div>';
       }
-      try {
-        const ics = await fetchIcloudIcsRace();
-        if (seq !== calSeq) return;
-        writeIcsCache(ics);
-        renderAppleCalendarEvents(parseIcs(ics), false);
-      } catch (error) {
-        if (seq !== calSeq) return;
-        if (!cached) {
-          list.innerHTML = '<div class="icloud-calendar-status">暫時未能讀取 Apple 日曆。請檢查公開日曆連結或網絡連線。</div>';
+
+      const prevFallbackEvents = calendarEventsInMemory.length
+        ? calendarEventsInMemory.slice()
+        : (cached?.events || []);
+
+      const settled = await Promise.allSettled(activeCalendars.map(async (cal, idx) => {
+        const calName = cal.name || `日曆 ${idx + 1}`;
+        const ics = await fetchIcsForUrl(cal.url, signal);
+        return parseIcs(ics, { calName, calColor: cal.color, calUrl: cal.url });
+      }));
+
+      if (seq !== calSeq) return;
+
+      let successCount = 0;
+      const nextEvents = [];
+      settled.forEach((res, idx) => {
+        const cal = activeCalendars[idx];
+        const calName = cal.name || `日曆 ${idx + 1}`;
+        if (res.status === "fulfilled") {
+          successCount += 1;
+          nextEvents.push(...res.value);
+        } else {
+          console.error("Apple Calendar error:", calName, res.reason);
+          prevFallbackEvents
+            .filter(ev => ev.calUrl === cal.url)
+            .forEach(ev => nextEvents.push({ ...ev, calName, calColor: cal.color }));
         }
-        console.error("Apple Calendar error:", error);
+      });
+
+      if (successCount > 0) {
+        calendarEventsInMemory = nextEvents;
+        calendarLastSyncedAt = Date.now();
+        calendarFetchState = successCount === activeCalendars.length ? "ok" : "partial";
+        writeCalCache(nextEvents, fingerprint);
+        renderAppleCalendarEvents();
+      } else if (nextEvents.length) {
+        calendarEventsInMemory = nextEvents;
+        calendarFetchState = "stale";
+        renderAppleCalendarEvents();
+      } else {
+        calendarEventsInMemory = [];
+        calendarFetchState = "error";
+        renderAppleCalendarEvents();
       }
     }
 
-    function refreshSlowWidgets(){
+    function refreshSlowWidgets(forceCalendar = false){
       if(document.hidden)return;
       lastWidgetRefreshAt=Date.now();
-      refreshAppleCalendar();
+      const minCalInterval=committedCalendarProxy?WIDGET_REFRESH_MS:PUBLIC_CAL_REFRESH_MS;
+      const calDue=forceCalendar||!calendarLastSyncedAt||(Date.now()-calendarLastSyncedAt>=minCalInterval);
+      if(calDue)refreshAppleCalendar(forceCalendar);
       fetchHongKongWeather();
     }
 
     async function fetchJsonWithFallback(apiUrl, parentSignal){
       const urls=[
         apiUrl,
-        "https://api.allorigins.win/raw?url="+encodeURIComponent(apiUrl),
-        "https://corsproxy.io/?url="+encodeURIComponent(apiUrl)
+        "https://cors.eu.org/"+apiUrl,
+        "https://api.allorigins.win/raw?url="+encodeURIComponent(apiUrl)
       ];
       let lastError;
       for(let i=0;i<urls.length;i++){
@@ -1241,11 +1834,48 @@
       }
     }
 
+    function syncDraftCalendarsFromForm(){
+      if(!els.calendarList)return;
+      const rows=Array.from(els.calendarList.querySelectorAll(".calendar-box"));
+      draftCalendars=rows.map((r,i)=>({
+        name:String(r.querySelector(".cal-name-input")?.value||"").trim(),
+        url:String(r.querySelector(".cal-url-input")?.value||"").trim(),
+        color:normalizeCalendarColor(r.querySelector(".cal-color-input")?.value,i),
+        enabled:Boolean(r.querySelector(".cal-enabled-input")?.checked)
+      }));
+    }
+
+    function renderCalendarSettings(){
+      if(!els.calendarList)return;
+      if(!draftCalendars.length){
+        els.calendarList.innerHTML=`<div class="settings-note" style="margin:0 0 10px;">尚未新增日曆，可按下方「＋ 新增日曆」貼上 Apple iCloud 或公開 ICS 連結。</div>`;
+        return;
+      }
+      els.calendarList.innerHTML=draftCalendars.map((c,i)=>{
+        const color=normalizeCalendarColor(c.color,i);
+        return`<div class="calendar-box" data-cal-index="${i}"><div class="station-head"><div class="station-label">日曆 ${i+1}</div><div class="station-controls"><label class="cal-enable-label"><input type="checkbox" class="cal-enabled-input" ${c.enabled!==false?"checked":""} />顯示</label><input type="color" class="cal-color-input" aria-label="日曆 ${i+1} 顏色" value="${safeText(color)}" /><button class="remove-station-btn remove-calendar-btn" type="button" data-remove-cal="${i}">刪除</button></div></div><div class="form-grid"><div><label for="cal-name-${i}">日曆名稱</label><input id="cal-name-${i}" class="cal-name-input" type="text" autocomplete="off" value="${safeText(c.name)}" placeholder="例如：個人 / 工作 / 香港公眾假期" /></div><div><label for="cal-url-${i}">ICS / iCloud 公開連結</label><input id="cal-url-${i}" class="cal-url-input" type="url" autocomplete="off" value="${safeText(c.url)}" placeholder="webcal:// 或 https://..." /></div></div></div>`;
+      }).join("");
+      els.calendarList.querySelectorAll(".calendar-box").forEach(box=>{
+        box.querySelectorAll("input").forEach(input=>{
+          input.addEventListener("input",syncDraftCalendarsFromForm);
+          input.addEventListener("change",syncDraftCalendarsFromForm);
+        });
+      });
+      els.calendarList.querySelectorAll(".remove-calendar-btn").forEach(b=>b.addEventListener("click",()=>{
+        syncDraftCalendarsFromForm();
+        draftCalendars.splice(Number(b.dataset.removeCal),1);
+        renderCalendarSettings();
+      }));
+    }
+
     function saveSettings(){
       const data={
         stations:sanitizeStations(stationSettings),
         refreshSeconds:committedRefreshSeconds,
-        theme:els.themeSelect.value
+        theme:els.themeSelect.value,
+        calendars:sanitizeCalendars(committedCalendars),
+        calendarRangeDays:committedCalendarRangeDays,
+        calendarProxy:committedCalendarProxy
       };
       try{
         localStorage.setItem(SETTINGS_STORAGE_KEY,JSON.stringify(data));
@@ -1254,14 +1884,705 @@
       }
     }
 
-    function getSettingsData(sourceStations=draftStations){
+    function getSettingsData(sourceStations=draftStations,sourceCalendars=draftCalendars){
       return{
         version:1,
         exportedAt:new Date().toISOString(),
         stations:sanitizeStations(sourceStations),
         refreshSeconds:els.refreshSeconds.value,
-        theme:els.themeSelect.value
+        theme:els.themeSelect.value,
+        calendars:sanitizeCalendars(sourceCalendars),
+        calendarRangeDays:parseCalendarRange(els.calendarRangeDays?.value,committedCalendarRangeDays),
+        calendarProxy:normalizeProxyUrl(els.calendarProxyUrl?.value??committedCalendarProxy)
       };
+    }
+
+    const QR_ECC_CODEWORDS_PER_BLOCK=[
+      [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+      [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+      [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+      [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]
+    ];
+    const QR_NUM_ECC_BLOCKS=[
+      [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+      [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+      [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+      [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]
+    ];
+    const QR_ECC_FORMAT_BITS=[1,0,3,2];
+    const QR_ECC_NAMES=["L","M","Q","H"];
+
+    function qrNumRawDataModules(ver){
+      let r=(16*ver+128)*ver+64;
+      if(ver>=2){
+        const na=Math.floor(ver/7)+2;
+        r-=(25*na-10)*na-55;
+        if(ver>=7)r-=36;
+      }
+      return r;
+    }
+
+    function qrNumDataCodewords(ver,ecl){
+      return Math.floor(qrNumRawDataModules(ver)/8)-QR_ECC_CODEWORDS_PER_BLOCK[ecl][ver]*QR_NUM_ECC_BLOCKS[ecl][ver];
+    }
+
+    function qrRsMul(x,y){
+      let z=0;
+      for(let i=7;i>=0;i--){
+        z=(z<<1)^((z>>>7)*0x11D);
+        z^=((y>>>i)&1)*x;
+      }
+      return z;
+    }
+
+    function qrRsDivisor(degree){
+      const res=new Uint8Array(degree);
+      res[degree-1]=1;
+      let root=1;
+      for(let i=0;i<degree;i++){
+        for(let j=0;j<degree;j++){
+          res[j]=qrRsMul(res[j],root);
+          if(j+1<degree)res[j]^=res[j+1];
+        }
+        root=qrRsMul(root,0x02);
+      }
+      return res;
+    }
+
+    function qrRsRemainder(data,divisor){
+      const res=new Uint8Array(divisor.length);
+      for(let d=0;d<data.length;d++){
+        const factor=data[d]^res[0];
+        res.copyWithin(0,1);
+        res[res.length-1]=0;
+        for(let i=0;i<divisor.length;i++)res[i]^=qrRsMul(divisor[i],factor);
+      }
+      return res;
+    }
+
+    function qrEncodeDataCodewords(bytes,ver,ecl){
+      const capCodewords=qrNumDataCodewords(ver,ecl);
+      const capBits=capCodewords*8;
+      const ccBits=ver<=9?8:16;
+      const out=[];
+      let bitLen=0;
+      const pushBits=(val,len)=>{
+        for(let i=len-1;i>=0;i--){
+          const byteIdx=bitLen>>>3;
+          if(byteIdx>=out.length)out.push(0);
+          if((val>>>i)&1)out[byteIdx]|=1<<(7-(bitLen&7));
+          bitLen++;
+        }
+      };
+      pushBits(4,4);
+      pushBits(bytes.length,ccBits);
+      for(let i=0;i<bytes.length;i++)pushBits(bytes[i],8);
+      pushBits(0,Math.min(4,capBits-bitLen));
+      if(bitLen%8!==0)pushBits(0,8-(bitLen%8));
+      for(let padByte=0xEC;bitLen<capBits;padByte^=0xEC^0x11)pushBits(padByte,8);
+      return new Uint8Array(out);
+    }
+
+    function qrAddEccAndInterleave(data,ver,ecl){
+      const numBlocks=QR_NUM_ECC_BLOCKS[ecl][ver];
+      const blockEccLen=QR_ECC_CODEWORDS_PER_BLOCK[ecl][ver];
+      const rawCodewords=Math.floor(qrNumRawDataModules(ver)/8);
+      const numShortBlocks=numBlocks-(rawCodewords%numBlocks);
+      const shortBlockLen=Math.floor(rawCodewords/numBlocks);
+      const blocks=[];
+      const rsDiv=qrRsDivisor(blockEccLen);
+      let k=0;
+      for(let i=0;i<numBlocks;i++){
+        const datLen=shortBlockLen-blockEccLen+(i<numShortBlocks?0:1);
+        const dat=data.subarray(k,k+datLen);
+        k+=datLen;
+        blocks.push({dat,ecc:qrRsRemainder(dat,rsDiv)});
+      }
+      const res=[];
+      const maxDatLen=shortBlockLen-blockEccLen+(numShortBlocks===numBlocks?0:1);
+      for(let j=0;j<maxDatLen;j++){
+        for(let i=0;i<blocks.length;i++){
+          if(j<blocks[i].dat.length)res.push(blocks[i].dat[j]);
+        }
+      }
+      for(let j=0;j<blockEccLen;j++){
+        for(let i=0;i<blocks.length;i++)res.push(blocks[i].ecc[j]);
+      }
+      return new Uint8Array(res);
+    }
+
+    function qrAlignmentPositions(ver){
+      if(ver===1)return[];
+      const numAlign=Math.floor(ver/7)+2;
+      const step=ver===32?26:Math.floor((ver*4+numAlign*2+1)/(numAlign*2-2))*2;
+      const res=[6];
+      for(let pos=ver*4+10;res.length<numAlign;pos-=step)res.push(pos);
+      return res.sort((a,b)=>a-b);
+    }
+
+    function qrFinderPenaltyAddHistory(runLen,size,hist){
+      if(hist[0]===0)runLen+=size;
+      hist.copyWithin(1,0,6);
+      hist[0]=runLen;
+    }
+
+    function qrFinderPenaltyCountPatterns(hist){
+      const n=hist[1];
+      const core=n>0&&hist[2]===n&&hist[3]===n*3&&hist[4]===n&&hist[5]===n;
+      return(core&&hist[0]>=n*4&&hist[6]>=n?1:0)+(core&&hist[6]>=n*4&&hist[0]>=n?1:0);
+    }
+
+    function qrFinderPenaltyTerminateAndCount(runColor,runLen,size,hist){
+      if(runColor){
+        qrFinderPenaltyAddHistory(runLen,size,hist);
+        runLen=0;
+      }
+      runLen+=size;
+      qrFinderPenaltyAddHistory(runLen,size,hist);
+      return qrFinderPenaltyCountPatterns(hist);
+    }
+
+    function qrGetPenaltyScore(modules){
+      const size=modules.length;
+      let result=0;
+      const hist=new Int32Array(7);
+      for(let y=0;y<size;y++){
+        let runColor=false,runX=0;
+        hist.fill(0);
+        for(let x=0;x<size;x++){
+          const color=modules[y][x];
+          if(color===runColor){
+            runX++;
+            if(runX===5)result+=3;
+            else if(runX>5)result++;
+          }else{
+            qrFinderPenaltyAddHistory(runX,size,hist);
+            if(!runColor)result+=qrFinderPenaltyCountPatterns(hist)*40;
+            runColor=color;
+            runX=1;
+          }
+        }
+        result+=qrFinderPenaltyTerminateAndCount(runColor,runX,size,hist)*40;
+      }
+      for(let x=0;x<size;x++){
+        let runColor=false,runY=0;
+        hist.fill(0);
+        for(let y=0;y<size;y++){
+          const color=modules[y][x];
+          if(color===runColor){
+            runY++;
+            if(runY===5)result+=3;
+            else if(runY>5)result++;
+          }else{
+            qrFinderPenaltyAddHistory(runY,size,hist);
+            if(!runColor)result+=qrFinderPenaltyCountPatterns(hist)*40;
+            runColor=color;
+            runY=1;
+          }
+        }
+        result+=qrFinderPenaltyTerminateAndCount(runColor,runY,size,hist)*40;
+      }
+      for(let y=0;y<size-1;y++){
+        for(let x=0;x<size-1;x++){
+          const c=modules[y][x];
+          if(c===modules[y][x+1]&&c===modules[y+1][x]&&c===modules[y+1][x+1])result+=3;
+        }
+      }
+      let dark=0;
+      for(let y=0;y<size;y++){
+        for(let x=0;x<size;x++)if(modules[y][x])dark++;
+      }
+      const total=size*size;
+      const k=Math.floor(Math.abs(dark*20-total*10)/total);
+      result+=k*10;
+      return result;
+    }
+
+    function encodeQrCode(text){
+      const bytes=new TextEncoder().encode(String(text??""));
+      let ver=0;
+      for(let v=1;v<=40;v++){
+        const ccBits=v<=9?8:16;
+        if(4+ccBits+bytes.length*8<=qrNumDataCodewords(v,0)*8){ver=v;break;}
+      }
+      if(!ver)throw new Error("轉移資料過長，超出 QR Code 最大容量");
+      let ecl=0;
+      const ccBits=ver<=9?8:16;
+      const usedBits=4+ccBits+bytes.length*8;
+      for(let lvl=1;lvl<=3;lvl++){
+        if(usedBits<=qrNumDataCodewords(ver,lvl)*8)ecl=lvl;
+      }
+
+      const dataCodewords=qrEncodeDataCodewords(bytes,ver,ecl);
+      const allCodewords=qrAddEccAndInterleave(dataCodewords,ver,ecl);
+      const size=ver*4+17;
+      const modules=Array.from({length:size},()=>new Array(size).fill(false));
+      const isFunction=Array.from({length:size},()=>new Array(size).fill(false));
+
+      const setFunc=(x,y,isDark)=>{
+        modules[y][x]=Boolean(isDark);
+        isFunction[y][x]=true;
+      };
+      const drawFormatBits=mask=>{
+        const data=(QR_ECC_FORMAT_BITS[ecl]<<3)|mask;
+        let rem=data;
+        for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+        const bits=((data<<10)|rem)^0x5412;
+        for(let i=0;i<=5;i++)setFunc(8,i,((bits>>>i)&1)!==0);
+        setFunc(8,7,((bits>>>6)&1)!==0);
+        setFunc(8,8,((bits>>>7)&1)!==0);
+        setFunc(7,8,((bits>>>8)&1)!==0);
+        for(let i=9;i<15;i++)setFunc(14-i,8,((bits>>>i)&1)!==0);
+        for(let i=0;i<8;i++)setFunc(size-1-i,8,((bits>>>i)&1)!==0);
+        for(let i=8;i<15;i++)setFunc(8,size-15+i,((bits>>>i)&1)!==0);
+        setFunc(8,size-8,true);
+      };
+      const applyMask=mask=>{
+        for(let y=0;y<size;y++){
+          for(let x=0;x<size;x++){
+            if(isFunction[y][x])continue;
+            let inv=false;
+            switch(mask){
+              case 0:inv=(x+y)%2===0;break;
+              case 1:inv=y%2===0;break;
+              case 2:inv=x%3===0;break;
+              case 3:inv=(x+y)%3===0;break;
+              case 4:inv=(Math.floor(x/3)+Math.floor(y/2))%2===0;break;
+              case 5:inv=((x*y)%2)+((x*y)%3)===0;break;
+              case 6:inv=(((x*y)%2)+((x*y)%3))%2===0;break;
+              case 7:inv=(((x+y)%2)+((x*y)%3))%2===0;break;
+            }
+            if(inv)modules[y][x]=!modules[y][x];
+          }
+        }
+      };
+
+      for(let i=0;i<size;i++){
+        setFunc(6,i,i%2===0);
+        setFunc(i,6,i%2===0);
+      }
+      const finderCenters=[[3,3],[size-4,3],[3,size-4]];
+      for(const[cx,cy]of finderCenters){
+        for(let dy=-4;dy<=4;dy++){
+          for(let dx=-4;dx<=4;dx++){
+            const xx=cx+dx,yy=cy+dy;
+            if(xx>=0&&xx<size&&yy>=0&&yy<size){
+              const dist=Math.max(Math.abs(dx),Math.abs(dy));
+              setFunc(xx,yy,dist!==2&&dist!==4);
+            }
+          }
+        }
+      }
+      const alignPos=qrAlignmentPositions(ver);
+      for(let i=0;i<alignPos.length;i++){
+        for(let j=0;j<alignPos.length;j++){
+          if(!((i===0&&j===0)||(i===0&&j===alignPos.length-1)||(i===alignPos.length-1&&j===0))){
+            const cx=alignPos[i],cy=alignPos[j];
+            for(let dy=-2;dy<=2;dy++){
+              for(let dx=-2;dx<=2;dx++)setFunc(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+            }
+          }
+        }
+      }
+      drawFormatBits(0);
+      if(ver>=7){
+        let rem=ver;
+        for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+        const bits=(ver<<12)|rem;
+        for(let i=0;i<18;i++){
+          const color=((bits>>>i)&1)!==0;
+          const a=size-11+(i%3),b=Math.floor(i/3);
+          setFunc(a,b,color);
+          setFunc(b,a,color);
+        }
+      }
+
+      let bitIdx=0;
+      const totalBits=allCodewords.length*8;
+      for(let right=size-1;right>=1;right-=2){
+        if(right===6)right=5;
+        for(let vert=0;vert<size;vert++){
+          for(let j=0;j<2;j++){
+            const x=right-j;
+            const upward=((right+1)&2)===0;
+            const y=upward?size-1-vert:vert;
+            if(!isFunction[y][x]&&bitIdx<totalBits){
+              modules[y][x]=((allCodewords[bitIdx>>>3]>>>(7-(bitIdx&7)))&1)!==0;
+              bitIdx++;
+            }
+          }
+        }
+      }
+
+      let bestMask=0,minPenalty=Infinity;
+      for(let mask=0;mask<8;mask++){
+        applyMask(mask);
+        drawFormatBits(mask);
+        const penalty=qrGetPenaltyScore(modules);
+        if(penalty<minPenalty){
+          minPenalty=penalty;
+          bestMask=mask;
+        }
+        applyMask(mask);
+      }
+      applyMask(bestMask);
+      drawFormatBits(bestMask);
+      return{version:ver,eccName:QR_ECC_NAMES[ecl],size,modules};
+    }
+
+    function qrMatrixToSvg(modules,border=4){
+      const size=modules.length;
+      const dim=size+border*2;
+      const parts=[];
+      for(let y=0;y<size;y++){
+        let x=0;
+        while(x<size){
+          if(!modules[y][x]){x++;continue;}
+          let run=1;
+          while(x+run<size&&modules[y][x+run])run++;
+          parts.push(`M${x+border},${y+border}h${run}v1h-${run}z`);
+          x+=run;
+        }
+      }
+      return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img" aria-label="設定轉移 QR Code"><rect width="${dim}" height="${dim}" fill="#ffffff"/><path d="${parts.join("")}" fill="#000000"/></svg>`;
+    }
+
+    function showToast(message,isError=false){
+      if(!els.toastBanner)return;
+      els.toastBanner.textContent=message;
+      els.toastBanner.classList.toggle("is-ok",!isError);
+      els.toastBanner.classList.toggle("is-error",Boolean(isError));
+      els.toastBanner.hidden=false;
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>{
+        els.toastBanner.hidden=true;
+        toastTimer=null;
+      },4500);
+    }
+
+    function encodeUtf8Base64Url(str){
+      const bytes=new TextEncoder().encode(String(str??""));
+      let bin="";
+      for(let i=0;i<bytes.length;i+=0x8000){
+        bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+      }
+      return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    }
+
+    function decodeUtf8Base64Url(b64){
+      if(!b64||!/^[A-Za-z0-9_-]+$/.test(b64))throw new Error("編碼格式無效");
+      const padLen=(4-(b64.length%4))%4;
+      const padded=b64.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat(padLen);
+      const bin=atob(padded);
+      const bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+    }
+
+    function buildTransferUrl({includeStations=true,includeCalendars=true}={}){
+      const payload={v:1};
+      let stationCount=0;
+      let calendarCount=0;
+
+      if(includeStations){
+        const stops=sanitizeStations(draftStations).filter(s=>s.id);
+        stationCount=stops.length;
+        if(stops.length){
+          payload.s=stops.map(s=>{
+            const tuple=[s.company,s.id,s.name,s.hiddenRoutes,s.routeCode];
+            while(tuple.length>2&&!tuple[tuple.length-1])tuple.pop();
+            return tuple;
+          });
+          payload.r=els.refreshSeconds.value;
+          payload.t=els.themeSelect.value;
+        }
+      }
+
+      if(includeCalendars){
+        const cals=sanitizeCalendars(draftCalendars).filter(c=>c.url);
+        calendarCount=cals.length;
+        if(cals.length){
+          payload.c=cals.map((c,idx)=>{
+            const defaultColor=CALENDAR_COLORS[idx%CALENDAR_COLORS.length];
+            const color=normalizeCalendarColor(c.color,idx);
+            const enabled=c.enabled!==false;
+            if(!enabled)return[c.name,c.url,color,0];
+            if(color!==defaultColor)return[c.name,c.url,color];
+            return[c.name,c.url];
+          });
+          payload.cr=parseCalendarRange(els.calendarRangeDays?.value,committedCalendarRangeDays);
+          const proxy=normalizeProxyUrl(els.calendarProxyUrl?.value??committedCalendarProxy);
+          if(proxy)payload.cp=proxy;
+        }
+      }
+
+      const url=new URL(location.href);
+      url.search="";
+      url.hash="cfg="+encodeUtf8Base64Url(JSON.stringify(payload));
+      return{url:url.toString(),stationCount,calendarCount};
+    }
+
+    function parseTransferHash(hashStr){
+      const rawHash=String(hashStr||"").replace(/^#/,"");
+      if(!rawHash.startsWith("cfg="))return null;
+      const b64=rawHash.slice(4);
+      const jsonStr=decodeUtf8Base64Url(b64);
+      let data;
+      try{data=JSON.parse(jsonStr);}catch{throw new Error("設定內容不是有效的 JSON");}
+      if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("轉移資料格式不正確");
+      if(data.v!==1)throw new Error("轉移資料版本不支援");
+
+      const hasStations=data.s!==undefined;
+      const hasCalendars=data.c!==undefined;
+      if(!hasStations&&!hasCalendars)throw new Error("沒有可匯入的車站或日曆資料");
+
+      let stations=null;
+      if(hasStations){
+        if(!Array.isArray(data.s)||!data.s.length)throw new Error("車站資料格式無效");
+        stations=data.s.map((row,i)=>{
+          if(!Array.isArray(row)||row.length<2)throw new Error(`第 ${i+1} 個車站資料無效`);
+          const rawCompany=row[0]==null||row[0]===""?"KMB":String(row[0]).trim().toUpperCase();
+          const mappedCompany=rawCompany==="LWB"?"KMB":rawCompany;
+          if(!VALID_COMPANIES.has(mappedCompany))throw new Error(`第 ${i+1} 個車站的巴士公司無效`);
+          const id=normalizeStopId(row[1]||"");
+          if(!id)throw new Error(`第 ${i+1} 個車站缺少 Stop ID`);
+          return{
+            company:mappedCompany,
+            id,
+            name:String(row[2]||"").trim(),
+            hiddenRoutes:String(row[3]||"").trim(),
+            routeCode:String(row[4]||"").trim()
+          };
+        });
+      }
+
+      let calendars=null;
+      if(hasCalendars){
+        if(!Array.isArray(data.c)||!data.c.length)throw new Error("日曆資料格式無效");
+        calendars=data.c.map((row,i)=>{
+          if(!Array.isArray(row)||row.length<2)throw new Error(`第 ${i+1} 個日曆資料無效`);
+          const rawUrl=String(row[1]||"").trim();
+          const normUrl=normalizeCalendarUrl(rawUrl);
+          if(!rawUrl||!normUrl)throw new Error(`第 ${i+1} 個日曆連結無效`);
+          return{
+            name:String(row[0]||"").trim(),
+            url:normUrl,
+            color:row[2]!=null?normalizeCalendarColor(row[2],i):CALENDAR_COLORS[i%CALENDAR_COLORS.length],
+            enabled:row[3]===undefined?true:Boolean(row[3])
+          };
+        });
+      }
+
+      let refreshSeconds=null;
+      if(data.r!==undefined){
+        const r=String(data.r);
+        if(!["15","30","60"].includes(r))throw new Error("更新時間設定無效");
+        refreshSeconds=r;
+      }
+
+      let theme=null;
+      if(data.t!==undefined){
+        if(!["light","dark"].includes(data.t))throw new Error("畫面模式設定無效");
+        theme=data.t;
+      }
+
+      let calendarRangeDays=null;
+      if(data.cr!==undefined){
+        const cr=data.cr===null||data.cr===""||typeof data.cr==="boolean"?NaN:Number(data.cr);
+        if(!VALID_CAL_RANGES.has(cr))throw new Error("日曆顯示範圍無效");
+        calendarRangeDays=cr;
+      }
+
+      let calendarProxy=null;
+      if(data.cp!==undefined){
+        if(typeof data.cp!=="string")throw new Error("自訂日曆代理 URL 無效");
+        const trimmed=data.cp.trim();
+        if(trimmed&&!normalizeProxyUrl(trimmed))throw new Error("自訂日曆代理 URL 無效");
+        calendarProxy=normalizeProxyUrl(trimmed);
+      }
+
+      return{stations,calendars,calendarRangeDays,calendarProxy,refreshSeconds,theme};
+    }
+
+    function closeQrTransferModal(){
+      if(!els.qrBackdrop)return;
+      els.qrBackdrop.classList.remove("active");
+      els.qrBackdrop.setAttribute("aria-hidden","true");
+      clearTimeout(copyTransferResetTimer);
+      copyTransferResetTimer=null;
+      if(els.copyTransferUrlBtn)els.copyTransferUrlBtn.textContent=COPY_TRANSFER_LABEL;
+      if(els.settingsBackdrop?.classList.contains("active"))els.openQrTransferBtn?.focus();
+    }
+
+    function renderQrTransferModal(){
+      if(!els.qrSvgWrap)return;
+      const includeStations=Boolean(els.qrIncludeStations?.checked&&!els.qrIncludeStations.disabled);
+      const includeCalendars=Boolean(els.qrIncludeCalendars?.checked&&!els.qrIncludeCalendars.disabled);
+      currentTransferUrl="";
+
+      if(!includeStations&&!includeCalendars){
+        els.qrSvgWrap.innerHTML=`<div class="qr-empty-msg">請最少勾選一個要轉移的項目。</div>`;
+        if(els.qrMeta)els.qrMeta.textContent="";
+        if(els.copyTransferUrlBtn)els.copyTransferUrlBtn.disabled=true;
+        if(els.qrWarn)els.qrWarn.hidden=true;
+        return;
+      }
+
+      if(els.copyTransferUrlBtn)els.copyTransferUrlBtn.disabled=false;
+      const res=buildTransferUrl({includeStations,includeCalendars});
+      currentTransferUrl=res.url;
+
+      const summary=[];
+      if(res.stationCount)summary.push(`${res.stationCount} 個車站`);
+      if(res.calendarCount)summary.push(`${res.calendarCount} 個日曆`);
+
+      try{
+        const qr=encodeQrCode(res.url);
+        els.qrSvgWrap.innerHTML=qrMatrixToSvg(qr.modules,4);
+        if(els.qrMeta){
+          els.qrMeta.textContent=`${summary.join(" · ")} · QR v${qr.version} (ECC ${qr.eccName}, ${res.url.length} 字元)`;
+        }
+      }catch(err){
+        els.qrSvgWrap.innerHTML=`<div class="qr-empty-msg">${safeText(err.message||"無法產生 QR Code")}。<br>您仍可按下方「複製轉移連結」手動貼上使用。</div>`;
+        if(els.qrMeta){
+          els.qrMeta.textContent=`${summary.join(" · ")} · 連結長度 ${res.url.length} 字元（超出 QR 上限，請減少日曆數量或改用複製連結）`;
+        }
+      }
+
+      if(els.qrWarn){
+        if(location.protocol==="file:"){
+          els.qrWarn.textContent="注意：目前以本機檔案（file://）開啟，其他裝置無法直接掃描開啟。請透過 GitHub Pages 或 HTTPS 網址開啟本頁後再產生 QR Code。";
+          els.qrWarn.hidden=false;
+        }else{
+          els.qrWarn.hidden=true;
+          els.qrWarn.textContent="";
+        }
+      }
+    }
+
+    function openQrTransferModal(){
+      syncDraftFromForm();
+      syncDraftCalendarsFromForm();
+      for(let i=0;i<draftCalendars.length;i++){
+        const rawUrl=String(draftCalendars[i].url||"").trim();
+        if(rawUrl&&!normalizeCalendarUrl(rawUrl)){
+          alert(`第 ${i+1} 個日曆連結格式不正確，請輸入 https:// 或 webcal:// 連結。`);
+          return;
+        }
+      }
+      const rawProxy=String(els.calendarProxyUrl?.value||"").trim();
+      if(rawProxy&&!normalizeProxyUrl(rawProxy)){
+        alert("自訂日曆代理 URL 格式不正確，請輸入有效的 http:// 或 https:// 連結。");
+        return;
+      }
+
+      const hasStations=sanitizeStations(draftStations).some(s=>s.id);
+      const hasCalendars=sanitizeCalendars(draftCalendars).some(c=>c.url);
+      if(!hasStations&&!hasCalendars){
+        alert("請先輸入最少一個巴士站 ID 或日曆連結。");
+        return;
+      }
+
+      if(els.qrIncludeStations){
+        els.qrIncludeStations.checked=hasStations;
+        els.qrIncludeStations.disabled=!hasStations;
+        els.qrIncludeStationsLabel?.classList.toggle("is-disabled",!hasStations);
+      }
+      if(els.qrIncludeCalendars){
+        els.qrIncludeCalendars.checked=hasCalendars;
+        els.qrIncludeCalendars.disabled=!hasCalendars;
+        els.qrIncludeCalendarsLabel?.classList.toggle("is-disabled",!hasCalendars);
+      }
+
+      renderQrTransferModal();
+      els.qrBackdrop?.classList.add("active");
+      els.qrBackdrop?.setAttribute("aria-hidden","false");
+      setTimeout(()=>els.closeQrBtn?.focus(),60);
+    }
+
+    async function copyTransferUrl(){
+      if(!currentTransferUrl)return;
+      try{
+        if(navigator.clipboard?.writeText){
+          await navigator.clipboard.writeText(currentTransferUrl);
+          els.copyTransferUrlBtn.textContent="已複製轉移連結 ✓";
+          clearTimeout(copyTransferResetTimer);
+          copyTransferResetTimer=setTimeout(()=>{
+            els.copyTransferUrlBtn.textContent=COPY_TRANSFER_LABEL;
+            copyTransferResetTimer=null;
+          },1800);
+        }else{
+          window.prompt("請複製以下轉移連結：",currentTransferUrl);
+        }
+      }catch{
+        window.prompt("請複製以下轉移連結：",currentTransferUrl);
+      }
+    }
+
+    function applyTransferHash(hashStr,{fromHashChange=false}={}){
+      const rawHash=String(hashStr||"").replace(/^#/,"");
+      if(!rawHash.startsWith("cfg="))return false;
+      let parsed;
+      try{
+        parsed=parseTransferHash(hashStr);
+      }catch(err){
+        try{history.replaceState(null,"",location.pathname+location.search);}catch{}
+        showToast(`無法匯入轉移設定：${err.message}`,true);
+        return false;
+      }finally{
+        try{history.replaceState(null,"",location.pathname+location.search);}catch{}
+      }
+      if(!parsed)return false;
+
+      const prevCalSig=calendarFingerprint(committedCalendars);
+      const prevProxy=committedCalendarProxy;
+
+      if(parsed.stations){
+        stationSettings=sanitizeStations(parsed.stations);
+        draftStations=cloneStations(stationSettings);
+      }
+      if(parsed.calendars){
+        committedCalendars=sanitizeCalendars(parsed.calendars);
+        draftCalendars=cloneCalendars(committedCalendars);
+      }
+      if(parsed.calendarRangeDays!==null){
+        committedCalendarRangeDays=parsed.calendarRangeDays;
+        if(els.calendarRangeDays)els.calendarRangeDays.value=String(committedCalendarRangeDays);
+        if(els.calendarRangeQuick)els.calendarRangeQuick.value=String(committedCalendarRangeDays);
+      }
+      if(parsed.calendarProxy!==null){
+        committedCalendarProxy=parsed.calendarProxy;
+        if(els.calendarProxyUrl)els.calendarProxyUrl.value=committedCalendarProxy;
+      }
+      if(parsed.refreshSeconds!==null){
+        committedRefreshSeconds=parsed.refreshSeconds;
+        els.refreshSeconds.value=committedRefreshSeconds;
+      }
+      if(parsed.theme!==null){
+        els.themeSelect.value=parsed.theme;
+        document.documentElement.setAttribute("data-theme",parsed.theme);
+      }
+
+      saveSettings();
+
+      const parts=[];
+      if(parsed.stations)parts.push(`${parsed.stations.length} 個車站`);
+      if(parsed.calendars)parts.push(`${parsed.calendars.length} 個日曆`);
+      showToast(`✓ 已自動匯入並儲存設定（${parts.join("、")}）`,false);
+
+      if(fromHashChange){
+        if(els.qrBackdrop?.classList.contains("active"))closeQrTransferModal();
+        if(els.settingsBackdrop?.classList.contains("active"))closeSettings(false);
+        if(parsed.stations){
+          fetchEta();
+        }
+        if(calendarFingerprint(committedCalendars)!==prevCalSig||committedCalendarProxy!==prevProxy){
+          refreshAppleCalendar(true);
+        }else if(parsed.calendarRangeDays!==null){
+          renderAppleCalendarEvents();
+        }
+      }
+      return true;
     }
 
     function buildShareUrl(sourceStations){
@@ -1307,7 +2628,8 @@
 
     function exportSettings(){
       syncDraftFromForm();
-      const blob=new Blob([JSON.stringify(getSettingsData(draftStations),null,2)],{type:"application/json"});
+      syncDraftCalendarsFromForm();
+      const blob=new Blob([JSON.stringify(getSettingsData(draftStations,draftCalendars),null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);
       const link=document.createElement("a");
       link.href=url;
@@ -1335,17 +2657,49 @@
           const routeCode=String(s.routeCode||"").trim();
           return{company:mappedCompany,id,name,hiddenRoutes,routeCode};
         });
+
+        let nextCalendars=committedCalendars;
+        if(data.calendars!==undefined){
+          if(!Array.isArray(data.calendars))throw new Error("檔案內日曆設定格式無效");
+          data.calendars.forEach((c,i)=>{
+            if(!c||typeof c!=="object")throw new Error(`第 ${i+1} 個日曆資料無效`);
+            if(String(c.url||"").trim()&&!normalizeCalendarUrl(c.url))throw new Error(`第 ${i+1} 個日曆連結無效`);
+          });
+          nextCalendars=sanitizeCalendars(data.calendars);
+        }
+
+        let nextRangeDays=committedCalendarRangeDays;
+        if(data.calendarRangeDays!==undefined&&data.calendarRangeDays!==null&&data.calendarRangeDays!==""&&typeof data.calendarRangeDays!=="boolean"&&VALID_CAL_RANGES.has(Number(data.calendarRangeDays))){
+          nextRangeDays=Number(data.calendarRangeDays);
+        }
+
+        let nextProxy=committedCalendarProxy;
+        if(typeof data.calendarProxy==="string"){
+          const trimmedProxy=data.calendarProxy.trim();
+          if(trimmedProxy&&!normalizeProxyUrl(trimmedProxy))throw new Error("自訂日曆代理 URL 無效");
+          nextProxy=normalizeProxyUrl(trimmedProxy);
+        }
+
         stationSettings=sanitizeStations(ns);
         draftStations=cloneStations(stationSettings);
+        committedCalendars=nextCalendars;
+        draftCalendars=cloneCalendars(committedCalendars);
+        committedCalendarRangeDays=nextRangeDays;
+        committedCalendarProxy=nextProxy;
+        if(els.calendarRangeDays)els.calendarRangeDays.value=String(committedCalendarRangeDays);
+        if(els.calendarRangeQuick)els.calendarRangeQuick.value=String(committedCalendarRangeDays);
+        if(els.calendarProxyUrl)els.calendarProxyUrl.value=committedCalendarProxy;
+
         if(["15","30","60"].includes(String(data.refreshSeconds))){
           committedRefreshSeconds=String(data.refreshSeconds);
           els.refreshSeconds.value=committedRefreshSeconds;
         }
         if(["light","dark"].includes(data.theme)){els.themeSelect.value=data.theme;document.documentElement.setAttribute("data-theme",data.theme);}
         renderStationSettings();
+        renderCalendarSettings();
         saveSettings();
         closeSettings(false);
-        await fetchEta();
+        await Promise.allSettled([fetchEta(),refreshAppleCalendar(true)]);
         alert("設定已匯入並已更新 ETA。");
       }catch(error){
         alert(`無法匯入設定：${error.message}`);
@@ -1373,6 +2727,7 @@
       const urlStations=getUrlStations(params);
       let saved={};
       try{saved=JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY)||"{}");}catch{}
+      try{localStorage.removeItem(LEGACY_ICS_CACHE_KEY);}catch{}
       if(urlStations.length){
         stationSettings=sanitizeStations(urlStations);
       }else if(Array.isArray(saved.stations)&&saved.stations.length){
@@ -1386,6 +2741,15 @@
         stationSettings=[createEmptyStation()];
       }
       draftStations=cloneStations(stationSettings);
+
+      committedCalendars=Array.isArray(saved.calendars)?sanitizeCalendars(saved.calendars):[];
+      draftCalendars=cloneCalendars(committedCalendars);
+      committedCalendarRangeDays=parseCalendarRange(saved.calendarRangeDays,30);
+      committedCalendarProxy=typeof saved.calendarProxy==="string"?normalizeProxyUrl(saved.calendarProxy):"";
+      if(els.calendarRangeDays)els.calendarRangeDays.value=String(committedCalendarRangeDays);
+      if(els.calendarRangeQuick)els.calendarRangeQuick.value=String(committedCalendarRangeDays);
+      if(els.calendarProxyUrl)els.calendarProxyUrl.value=committedCalendarProxy;
+
       const refresh=String(params.get("refresh")||saved.refreshSeconds||"30");
       if(["15","30","60"].includes(refresh)){
         committedRefreshSeconds=refresh;
@@ -1395,17 +2759,24 @@
       const theme=["light","dark"].includes(saved.theme)?saved.theme:defaultTheme;
       els.themeSelect.value=theme;
       document.documentElement.setAttribute("data-theme",theme);
+      applyTransferHash(location.hash,{fromHashChange:false});
       if(stationSettings.some(s=>s.id))fetchEta();
       else updateStatusDot("idle");
     }
 
     function openSettings(){
       draftStations=cloneStations(stationSettings);
+      draftCalendars=cloneCalendars(committedCalendars);
+      if(els.calendarRangeDays)els.calendarRangeDays.value=String(committedCalendarRangeDays);
+      if(els.calendarProxyUrl)els.calendarProxyUrl.value=committedCalendarProxy;
       settingsSnapshot=JSON.stringify({
         refreshSeconds:els.refreshSeconds.value,
-        theme:els.themeSelect.value
+        theme:els.themeSelect.value,
+        calendarRangeDays:els.calendarRangeDays?els.calendarRangeDays.value:String(committedCalendarRangeDays),
+        calendarProxy:els.calendarProxyUrl?els.calendarProxyUrl.value:committedCalendarProxy
       });
       renderStationSettings();
+      renderCalendarSettings();
       els.settingsBackdrop.classList.add("active");
       els.settingsBackdrop.setAttribute("aria-hidden","false");
       setTimeout(()=>els.stationList.querySelector(".stop-id-input")?.focus(),80);
@@ -1418,9 +2789,12 @@
           els.refreshSeconds.value=snap.refreshSeconds;
           els.themeSelect.value=snap.theme;
           document.documentElement.setAttribute("data-theme",snap.theme);
+          if(els.calendarRangeDays&&snap.calendarRangeDays)els.calendarRangeDays.value=snap.calendarRangeDays;
+          if(els.calendarProxyUrl&&snap.calendarProxy!==undefined)els.calendarProxyUrl.value=snap.calendarProxy;
         }catch{}
       }
       draftStations=cloneStations(stationSettings);
+      draftCalendars=cloneCalendars(committedCalendars);
       settingsSnapshot=null;
       els.settingsBackdrop.classList.remove("active");
       els.settingsBackdrop.setAttribute("aria-hidden","true");
@@ -1430,9 +2804,41 @@
     els.openSettingsBtn.addEventListener("click",openSettings);
     els.closeSettingsBtn.addEventListener("click",()=>closeSettings(true));
     els.cancelSettingsBtn.addEventListener("click",()=>closeSettings(true));
+    els.openQrTransferBtn?.addEventListener("click",openQrTransferModal);
+    els.closeQrBtn?.addEventListener("click",closeQrTransferModal);
+    els.closeQrFooterBtn?.addEventListener("click",closeQrTransferModal);
+    els.qrBackdrop?.addEventListener("click",event=>{if(event.target===els.qrBackdrop)closeQrTransferModal();});
+    els.qrIncludeStations?.addEventListener("change",renderQrTransferModal);
+    els.qrIncludeCalendars?.addEventListener("change",renderQrTransferModal);
+    els.copyTransferUrlBtn?.addEventListener("click",copyTransferUrl);
+    els.copyWorkerCodeBtn?.addEventListener("click",async()=>{
+      const code=els.workerSnippet?.textContent||"";
+      if(!code)return;
+      try{
+        if(navigator.clipboard?.writeText){
+          await navigator.clipboard.writeText(code);
+          els.copyWorkerCodeBtn.textContent="已複製程式碼 ✓";
+          clearTimeout(copyWorkerResetTimer);
+          copyWorkerResetTimer=setTimeout(()=>{
+            els.copyWorkerCodeBtn.textContent=COPY_WORKER_LABEL;
+            copyWorkerResetTimer=null;
+          },1800);
+        }else{
+          window.prompt("請複製以下 Cloudflare Worker 程式碼：",code);
+        }
+      }catch{
+        window.prompt("請複製以下 Cloudflare Worker 程式碼：",code);
+      }
+    });
+    els.toastBanner?.addEventListener("click",()=>{
+      clearTimeout(toastTimer);
+      toastTimer=null;
+      els.toastBanner.hidden=true;
+    });
+    window.addEventListener("hashchange",()=>applyTransferHash(location.hash,{fromHashChange:true}));
     els.forceRefreshBtn.addEventListener("click",()=>{
       clearTimeout(timer);
-      refreshSlowWidgets();
+      refreshSlowWidgets(true);
       fetchEta();
     });
     els.addStationBtn.addEventListener("click",()=>{
@@ -1441,8 +2847,27 @@
       renderStationSettings();
       setTimeout(()=>{const inputs=els.stationList.querySelectorAll(".stop-id-input");inputs[inputs.length-1]?.focus();},50);
     });
+    els.addCalendarBtn?.addEventListener("click",()=>{
+      syncDraftCalendarsFromForm();
+      draftCalendars.push(createEmptyCalendar(draftCalendars.length));
+      renderCalendarSettings();
+      setTimeout(()=>{const inputs=els.calendarList.querySelectorAll(".cal-url-input");inputs[inputs.length-1]?.focus();},50);
+    });
+    els.calendarRangeQuick?.addEventListener("change",()=>{
+      if(els.calendarRangeQuick.value==="")return;
+      const r=Number(els.calendarRangeQuick.value);
+      if(!VALID_CAL_RANGES.has(r))return;
+      committedCalendarRangeDays=r;
+      if(els.calendarRangeDays)els.calendarRangeDays.value=String(r);
+      saveSettings();
+      renderAppleCalendarEvents();
+    });
     els.settingsBackdrop.addEventListener("click",event=>{if(event.target===els.settingsBackdrop)closeSettings(true);});
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&els.settingsBackdrop.classList.contains("active"))closeSettings(true);});
+    document.addEventListener("keydown",event=>{
+      if(event.key!=="Escape")return;
+      if(els.qrBackdrop?.classList.contains("active"))closeQrTransferModal();
+      else if(els.settingsBackdrop.classList.contains("active"))closeSettings(true);
+    });
     els.themeSelect.addEventListener("change",()=>{document.documentElement.setAttribute("data-theme",els.themeSelect.value);});
     els.copyShareUrlBtn.addEventListener("click",copyShareUrl);
     els.exportSettingsBtn.addEventListener("click",exportSettings);
@@ -1450,12 +2875,38 @@
     els.importSettingsFile.addEventListener("change",event=>{const file=event.target.files?.[0];if(file)importSettings(file);});
     els.saveSettingsBtn.addEventListener("click",()=>{
       syncDraftFromForm();
+      syncDraftCalendarsFromForm();
+      for(let i=0;i<draftCalendars.length;i++){
+        const rawUrl=String(draftCalendars[i].url||"").trim();
+        if(rawUrl&&!normalizeCalendarUrl(rawUrl)){
+          alert(`第 ${i+1} 個日曆連結格式不正確，請輸入 https:// 或 webcal:// 連結。`);
+          return;
+        }
+      }
+      const rawProxy=String(els.calendarProxyUrl?.value||"").trim();
+      if(rawProxy&&!normalizeProxyUrl(rawProxy)){
+        alert("自訂日曆代理 URL 格式不正確，請輸入有效的 http:// 或 https:// 連結。");
+        return;
+      }
+
+      const prevCalSig=calendarFingerprint(committedCalendars);
+      const prevProxy=committedCalendarProxy;
+
       stationSettings=sanitizeStations(draftStations);
       committedRefreshSeconds=els.refreshSeconds.value;
+      committedCalendars=sanitizeCalendars(draftCalendars);
+      committedCalendarRangeDays=parseCalendarRange(els.calendarRangeDays?.value,committedCalendarRangeDays);
+      committedCalendarProxy=normalizeProxyUrl(rawProxy);
+      if(els.calendarRangeQuick)els.calendarRangeQuick.value=String(committedCalendarRangeDays);
       document.documentElement.setAttribute("data-theme",els.themeSelect.value);
       saveSettings();
       closeSettings(false);
       fetchEta();
+      if(calendarFingerprint(committedCalendars)!==prevCalSig||committedCalendarProxy!==prevProxy){
+        refreshAppleCalendar(true);
+      }else{
+        renderAppleCalendarEvents();
+      }
     });
 
     document.addEventListener("visibilitychange",()=>{
@@ -1466,6 +2917,7 @@
       }else{
         updateSystemTime();
         if(getStops().length)fetchEta();
+        if(calendarEventsInMemory.length)renderAppleCalendarEvents();
         if(Date.now()-lastWidgetRefreshAt>=WIDGET_REFRESH_MS)refreshSlowWidgets();
       }
     });
@@ -1475,11 +2927,16 @@
       updateSystemTime();
       if(statusState==="ok"&&nextRefreshAt)updateStatusDot("ok");
       tickEtaCountdowns();
+      const curMin=Math.floor(Date.now()/60000);
+      if(curMin!==lastCalendarTickMinute){
+        lastCalendarTickMinute=curMin;
+        if(calendarEventsInMemory.length)renderAppleCalendarEvents();
+      }
     },1000);
     updateSystemTime();
+    loadSettings();
     refreshSlowWidgets();
     setInterval(refreshSlowWidgets,WIDGET_REFRESH_MS);
-    loadSettings();
   </script>
 </body>
 </html>
